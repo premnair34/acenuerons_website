@@ -28,7 +28,7 @@ export default function Footer() {
           <div className="footer-contact">
             <a href={site.emailHref}>{site.email}</a>
             <a href={site.phoneHref}>{site.phoneDisplay}</a>
-            <span>{site.headquarters}</span>
+            <span>{site.address}</span>
             {site.linkedin ? <a href={site.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a> : null}
           </div>
         </div>

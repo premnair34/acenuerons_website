@@ -20,6 +20,7 @@ const schema = [
       name: site.name,
       url: site.url,
       email: site.email,
+      address: { '@type': 'PostalAddress', ...site.addressParts },
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: site.phoneHref.replace('tel:', ''), email: site.email, availableLanguage: 'English' },
     },
   },
@@ -55,7 +56,7 @@ export default function ContactPage() {
                 </p>
               </div>
               <div>
-                <p className="card-label">Headquarters</p>
+                <p className="card-label">Registered address</p>
                 <p>{site.address}</p>
               </div>
               <div>

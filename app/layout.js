@@ -60,7 +60,7 @@ const siteJsonLd = [
     knowsAbout: ['Data Analytics', 'Artificial Intelligence', 'ETL', 'ELT', 'Cloud Engineering', 'Cybersecurity', 'DevOps', 'Engineering Talent'],
     email: site.email,
     telephone: site.phoneHref.replace('tel:', ''),
-    address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },
+    address: { '@type': 'PostalAddress', ...site.addressParts },
     areaServed: ['United States', 'Middle East', 'India'],
   },
   {
