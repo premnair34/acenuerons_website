@@ -13,7 +13,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="Aceneurons Technologies home" onClick={() => setOpen(false)}>
-          <img src={asset('/logo.png')} alt="Aceneurons Technologies" width="336" height="56" />
+          <img src={asset('/logo.png')} alt="Aceneurons Technologies" width="294" height="56" />
         </Link>
         <button
           type="button"
