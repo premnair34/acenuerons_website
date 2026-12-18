@@ -1,6 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { site } from '@/lib/site';
+
+// The site is a static export (GitHub Pages), so the form posts to a form service.
+// Set NEXT_PUBLIC_FORM_ENDPOINT to your Formspree form URL, e.g. https://formspree.io/f/abcdwxyz
+// Without it, the form opens the visitor's email app with the message filled in.
+const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function ContactForm() {
   const [status, setStatus] = useState({ state: 'idle', message: '' });
@@ -9,24 +17,56 @@ export default function ContactForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
+
+    if (data.website) return; // spam trap filled in: ignore silently
+    if (!data.name || !data.message || !EMAIL_RE.test(data.email || '')) {
+      setStatus({ state: 'err', message: 'Please add your name, a valid email and a message.' });
+      return;
+    }
+    if (data.consent !== 'on') {
+      setStatus({ state: 'err', message: 'Please agree to the Privacy Policy so we can respond.' });
+      return;
+    }
+
+    const payload = {
+      name: data.name,
+      email: data.email,
+      company: data.company || '',
+      phone: data.phone || '',
+      topic: data.topic || '',
+      message: data.message,
+      consent: `Given on ${new Date().toISOString()}`,
+      _subject: `New website enquiry: ${data.topic || 'General'} from ${data.name}`,
+    };
+
+    if (!ENDPOINT) {
+      const body = Object.entries(payload)
+        .filter(([k]) => k !== '_subject')
+        .map(([k, v]) => `${k}: ${v}`)
+        .join('\n');
+      const to = site.emailHref.replace('mailto:', '');
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`;
+      setStatus({ state: 'ok', message: 'Your email app should open with your message. Please press send there.' });
+      return;
+    }
+
     setStatus({ state: 'sending', message: '' });
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
       });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.error || 'Something went wrong. Please try again.');
+      if (!res.ok) throw new Error('send failed');
       form.reset();
       setStatus({ state: 'ok', message: 'Thank you. Our team will get back to you shortly.' });
-    } catch (err) {
-      setStatus({ state: 'err', message: err.message });
+    } catch {
+      setStatus({ state: 'err', message: `We could not send your message. Please call ${site.phoneDisplay} or email ${site.email}.` });
     }
   }
 
   return (
-    <form className="form" onSubmit={onSubmit} noValidate={false}>
+    <form className="form" onSubmit={onSubmit}>
       <div className="form-row">
         <div className="field">
           <label htmlFor="name">Full name *</label>
@@ -65,7 +105,7 @@ export default function ContactForm() {
         <input id="consent" name="consent" type="checkbox" required />
         <span>
           I agree that ACENEURONS may use these details to respond to my enquiry, as described in the{' '}
-          <a href="/privacy-policy">Privacy Policy</a>. *
+          <Link href="/privacy-policy">Privacy Policy</Link>. *
         </span>
       </label>
       {/* Hidden field that only bots fill in */}

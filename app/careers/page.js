@@ -2,6 +2,7 @@ import PageHero from '@/components/PageHero';
 import { site, talentRoles } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
+import Reveal from '@/components/Reveal';
 
 export const metadata = pageMetadata('careers');
 
@@ -34,7 +35,7 @@ export default function CareersPage() {
       />
       <section className="section">
         <div className="container split">
-          <div>
+          <Reveal variant="blur">
             <p className="eyebrow">Open roles</p>
             <h2 className="h2 h2-sm" style={{ marginBottom: 24 }}>Current openings</h2>
             {openings.length === 0 ? (
@@ -53,15 +54,15 @@ export default function CareersPage() {
                 ))}
               </div>
             )}
-          </div>
-          <div>
+          </Reveal>
+          <Reveal variant="right">
             <p className="eyebrow">Roles we hire for</p>
-            <div className="chips">
+            <Reveal variant="zoom" stagger className="chips" delay={250}>
               {talentRoles.map((r) => (
                 <span key={r} className="chip chip-lg">{r}</span>
               ))}
-            </div>
-          </div>
+            </Reveal>
+          </Reveal>
         </div>
       </section>
     </>

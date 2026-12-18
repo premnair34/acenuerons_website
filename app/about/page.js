@@ -3,6 +3,7 @@ import PageHero from '@/components/PageHero';
 import { principles } from '@/lib/site';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
+import Reveal from '@/components/Reveal';
 
 export const metadata = pageMetadata('about');
 
@@ -26,7 +27,7 @@ export default function AboutPage() {
       />
       <section className="section">
         <div className="container split">
-          <div>
+          <Reveal variant="clip">
             <p className="eyebrow">Who we are</p>
             <h2 className="h2">ACE + NEURONS</h2>
             <p className="lead">
@@ -34,38 +35,40 @@ export default function AboutPage() {
               data, connection, intelligence, action.
             </p>
             <p className="body">[Add the company story: when it was founded, who leads it, and what sets ACENEURONS apart.]</p>
-          </div>
-          <div className="grid-2" style={{ paddingTop: 34 }}>
+          </Reveal>
+          <Reveal variant="blur" stagger className="grid-2" style={{ paddingTop: 34 }} delay={200}>
             {principles.map((p) => (
               <div key={p.title} className="principle">
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
       <section className="section bg-mist">
         <div className="container">
-          <p className="eyebrow">Why Aceneurons</p>
-          <h2 className="h2" style={{ marginBottom: 40 }}>How we work.</h2>
-          <div className="grid-auto">
+          <Reveal variant="clip">
+            <p className="eyebrow">Why Aceneurons</p>
+            <h2 className="h2" style={{ marginBottom: 40 }}>How we work.</h2>
+          </Reveal>
+          <Reveal variant="flip" stagger className="grid-auto">
             {personality.map((p) => (
-              <div key={p.title} className="card">
+              <div key={p.title} className="card tilt">
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
       <section className="section-sm">
-        <div className="container">
+        <Reveal variant="blur" className="container">
           <p className="eyebrow">Leadership</p>
           <h2 className="h2 h2-sm" style={{ marginBottom: 24 }}>The team behind Aceneurons.</h2>
           <p className="body">[Add leadership names, roles, photos and short bios.]</p>
           <Link href="/careers" className="btn btn-outline mt-24">Join the team</Link>
-        </div>
+        </Reveal>
       </section>
     </>
   );

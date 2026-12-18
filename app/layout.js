@@ -17,7 +17,7 @@ const montserrat = Montserrat({
 // Site-wide defaults. Each page overrides title, description, canonical and
 // social tags with pageMetadata() from lib/seo.js.
 export const metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(`${site.url}/`),
   title: {
     default: `${BRAND} | ${pages.home.title}`,
     template: `%s | ${BRAND}`,
@@ -36,9 +36,9 @@ export const metadata = {
     type: 'website',
     siteName: site.name,
     locale: 'en_IN',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: site.name }],
+    images: [{ url: `${site.url}/og-image.png`, width: 1200, height: 630, alt: site.name }],
   },
-  twitter: { card: 'summary_large_image', images: ['/og-image.png'] },
+  twitter: { card: 'summary_large_image', images: [`${site.url}/og-image.png`] },
   // Paste the code from Google Search Console here to verify the site.
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined },
 };

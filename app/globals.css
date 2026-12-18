@@ -304,12 +304,61 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
   .hero-fade-2 { animation: heroIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
   .hero-art-in { animation: heroArt 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
 
+  /* Extra reveal styles used on inner pages */
+  .reveal-blur:not(.reveal-stagger), .reveal.reveal-blur.reveal-stagger > * { transform: translateY(14px); filter: blur(10px); }
+  .reveal-flip:not(.reveal-stagger), .reveal.reveal-flip.reveal-stagger > * { transform: perspective(900px) rotateX(22deg) translateY(30px); transform-origin: 50% 0%; }
+  /* Clip wipes are applied to the children so the observed element keeps its size (a fully clipped
+     element never counts as "on screen"). */
+  .reveal.reveal-clip:not(.reveal-stagger) { opacity: 1; transform: none; }
+  .reveal.reveal-clip:not(.reveal-stagger) > *, .reveal.reveal-clip.reveal-stagger > * > * { clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(0.65, 0, 0.35, 1); }
+  .reveal.reveal-clip:not(.reveal-stagger) > :nth-child(2) { transition-delay: 0.12s; }
+  .reveal.reveal-clip:not(.reveal-stagger) > :nth-child(n + 3) { transition-delay: 0.24s; }
+  .reveal.reveal-clip.in > *, .reveal.reveal-clip.reveal-stagger.in > * > * { clip-path: inset(0 0 0 0); }
+  .reveal.reveal-blur:not(.reveal-stagger), .reveal.reveal-blur.reveal-stagger > *,
+  .reveal.reveal-clip:not(.reveal-stagger), .reveal.reveal-clip.reveal-stagger > * {
+    transition-property: opacity, transform, filter, clip-path, border-color, color;
+    transition-duration: 0.8s, 0.8s, 0.8s, 1s, 0.2s, 0.2s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1), ease, cubic-bezier(0.65, 0, 0.35, 1), ease, ease;
+  }
+  .reveal.in:not(.reveal-stagger), .reveal.reveal-stagger.in > * { opacity: 1; transform: none; filter: none; }
+
+  /* Inner page hero: title wipes in left to right, eyebrow bar grows, lead blurs in */
+  .page-hero .eyebrow-bar::before { animation: barGrow 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .page-hero .eyebrow { animation: heroIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .page-hero .h1 { animation: wipeIn 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both; }
+  .page-hero .lead { animation: blurIn 0.9s ease 0.55s both; }
+  .page-hero-art { animation: heroIn 1.2s ease 0.3s both; }
+
   /* Case study cards: coloured top line draws in */
   .reveal-stagger.in > .card-top { animation: topLine 0.9s ease both; }
 }
 @keyframes heroIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes heroArt { from { opacity: 0; transform: scale(0.9) translateX(30px); } to { opacity: 1; transform: none; } }
 @keyframes topLine { from { border-top-color: var(--line); } }
+@keyframes wipeIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes blurIn { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: none; } }
+@keyframes barGrow { from { width: 0; } }
+
+/* Inner page hero decoration: a slowly drifting network of nodes */
+.page-hero { position: relative; overflow: hidden; }
+.page-hero .container { position: relative; z-index: 1; }
+.page-hero-art { position: absolute; top: 0; right: 0; width: min(46%, 560px); height: 100%; pointer-events: none; }
+.page-hero-art svg { width: 100%; height: 100%; }
+.drift-a { animation: driftA 9s ease-in-out infinite; }
+.drift-b { animation: driftB 11s ease-in-out infinite; }
+.drift-c { animation: driftA 13s ease-in-out infinite reverse; }
+.node-pulse { transform-box: fill-box; transform-origin: center; animation: pulse 3s ease-in-out infinite; }
+.signal { stroke-dasharray: 4 10; animation: dash 2s linear infinite; }
+@keyframes driftA { 50% { transform: translate(12px, -10px); } }
+@keyframes driftB { 50% { transform: translate(-14px, 8px); } }
+@media (max-width: 900px) { .page-hero-art { opacity: 0.35; width: 70%; } }
+@media (prefers-reduced-motion: reduce) {
+  .drift-a, .drift-b, .drift-c, .node-pulse, .signal { animation: none; }
+}
+
+/* 3D tilt on hover for flip cards */
+.tilt { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.2s; }
+.tilt:hover { transform: perspective(900px) rotateX(4deg) translateY(-4px); box-shadow: 0 14px 30px rgba(5, 59, 48, 0.12); border-color: var(--jade); }
 
 /* Subtle hover lift for interactive cards and chips */
 .chip { transition: border-color 0.2s, color 0.2s, transform 0.2s; }
@@ -349,4 +398,7 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
   .section { padding: 72px 0; }
   .hero { padding: 48px 0 72px; }
   .grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal.reveal-stagger.in > .tilt:hover { transform: perspective(900px) rotateX(4deg) translateY(-4px); }
 }

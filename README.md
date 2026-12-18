@@ -13,7 +13,7 @@ Brand: Emerald Gold Glow palette, Montserrat font.
 | `/about` | About Us, principles, leadership placeholder |
 | `/careers` | Open roles (add them in `app/careers/page.js`) |
 | `/insights` | Articles and perspectives |
-| `/contact` | Contact Us: enquiry form with consent checkbox (sends email through `/api/contact`), phone, email, office, hours |
+| `/contact` | Contact Us: enquiry form with consent checkbox (sent through Formspree), phone, email, office, hours |
 | `/privacy-policy` | Privacy Policy (written for India's DPDP Act, 2023 and DPDP Rules, 2025) |
 | `/terms` | Terms & Conditions |
 
@@ -34,7 +34,7 @@ Adding a page there also adds it to the sitemap.
 
 ## Animations
 
-Home page sections animate in as they scroll into view (`components/Reveal.js`, styles in `app/globals.css`).
+Sections on every page animate in as they scroll into view (slide, zoom, blur, 3D flip and wipe styles), inner page headers have a drifting network graphic, (`components/Reveal.js`, styles in `app/globals.css`).
 Animations are skipped for visitors who turn on "reduce motion", and content stays visible without JavaScript.
 
 ## Editing content
@@ -56,20 +56,35 @@ npm run build      # production build check
 
 Requires Node.js 18.18 or newer.
 
-## Environment variables
+## Hosting on GitHub Pages
 
-Copy `.env.example` to `.env.local` and fill in:
+The site is a static export (`output: 'export'` in `next.config.mjs`). Every push to `main` runs
+`.github/workflows/deploy-pages.yml`, which builds the site and publishes the `out/` folder to GitHub Pages.
+
+- Live address: `https://trinovate2026.github.io/acenuerons_website/`
+- One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+- Settings for the build go in **Settings → Secrets and variables → Actions → Variables**:
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Live address, e.g. `https://www.aceneurons.com` (used for SEO and the sitemap) |
-| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 ID (optional) |
-| `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Contact form email delivery via [Resend](https://resend.com). Without them, enquiries are only written to the server log. |
+| `FORM_ENDPOINT` | Formspree form URL for the contact form (free at formspree.io). Without it, the form opens the visitor's email app. |
+| `SITE_URL` | Set to `https://www.aceneurons.com` once the custom domain is connected. |
+| `GA_ID` | Google Analytics 4 ID (optional). |
+| `GOOGLE_SITE_VERIFICATION` | Google Search Console code (optional). |
 
-## Deploy on Vercel (recommended)
+### Connect the BigRock domain to GitHub Pages
+
+1. **Settings → Pages → Custom domain**: enter `www.aceneurons.com` and save, then tick **Enforce HTTPS** once offered.
+2. In BigRock **DNS Management**: add four **A records** for the bare domain pointing to
+   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and a **CNAME** for `www`
+   pointing to `trinovate2026.github.io`.
+3. Add the repository variable `SITE_URL` = `https://www.aceneurons.com` and re-run the workflow.
+   The base path switches to the root automatically once the custom domain is set.
+
+## Alternative: deploy on Vercel
 
 1. Sign in at [vercel.com](https://vercel.com) with GitHub and **Add New → Project**, then import this repository.
-2. Keep the detected Next.js settings, add the environment variables above, and click **Deploy**.
+2. Keep the detected Next.js settings, add the `NEXT_PUBLIC_*` variables from `.env.example`, and click **Deploy**.
 3. Every push to `main` redeploys the site automatically.
 
 ## Connect the BigRock domain

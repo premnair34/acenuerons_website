@@ -1,17 +1,20 @@
 import Link from 'next/link';
 import { footerNav, legalNav, site } from '@/lib/site';
 import PhoneButton from './PhoneButton';
+import Reveal from './Reveal';
 
 export default function Footer() {
   return (
     <footer>
       <section className="cta-band" aria-labelledby="cta-heading">
         <div className="container cta-inner">
-          <div style={{ flex: '1 1 520px', minWidth: 0 }}>
+          <Reveal variant="clip" style={{ flex: '1 1 520px', minWidth: 0 }}>
             <h2 id="cta-heading">Let&apos;s Solve Your Next Technology Challenge</h2>
             <p>Talk to data engineers who understand the problem.</p>
-          </div>
-          <PhoneButton variant="gold" />
+          </Reveal>
+          <Reveal variant="zoom" delay={300}>
+            <PhoneButton variant="gold" />
+          </Reveal>
         </div>
       </section>
       <div className="site-footer">

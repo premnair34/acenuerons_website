@@ -88,8 +88,8 @@ const sections = [
       <>
         <p>We share personal data only with service providers that help us run this website and our business, and only as much as they need:</p>
         <ul>
-          <li><strong>Website hosting:</strong> [Vercel Inc.], which hosts this website.</li>
-          <li><strong>Email delivery:</strong> [Resend], which delivers contact form messages to our team.</li>
+          <li><strong>Website hosting:</strong> [GitHub, Inc. (GitHub Pages)], which hosts this website.</li>
+          <li><strong>Contact form:</strong> [Formspree], which receives contact form messages and forwards them to our team.</li>
           <li><strong>Analytics:</strong> [Google LLC], if Google Analytics is enabled.</li>
           <li><strong>Email and office tools:</strong> [the email provider we use for business email].</li>
         </ul>

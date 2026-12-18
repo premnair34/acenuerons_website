@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { nav } from '@/lib/site';
+import { nav, asset } from '@/lib/site';
 import PhoneButton from './PhoneButton';
 
 export default function Header() {
@@ -14,7 +14,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="Aceneurons Technologies home" onClick={() => setOpen(false)}>
-          <img src="/logo.png" alt="Aceneurons Technologies" width="336" height="56" />
+          <img src={asset('/logo.png')} alt="Aceneurons Technologies" width="336" height="56" />
         </Link>
         <button
           type="button"

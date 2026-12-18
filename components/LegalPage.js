@@ -1,4 +1,5 @@
 import PageHero from './PageHero';
+import Reveal from './Reveal';
 import { site } from '@/lib/site';
 
 // Shared layout for the Privacy Policy and Terms pages.
@@ -11,18 +12,18 @@ export default function LegalPage({ eyebrow, title, lead, sections }) {
         <div className="container">
           <div className="prose">
             <p><strong>Last updated:</strong> {site.legalUpdated}</p>
-            <nav aria-label="On this page">
-              <ul className="toc">
+            <nav aria-label="On this page" className="toc-wrap">
+              <Reveal as="ul" variant="zoom" stagger className="toc">
                 {sections.map((s) => (
                   <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>
                 ))}
-              </ul>
+              </Reveal>
             </nav>
             {sections.map((s, i) => (
-              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
+              <Reveal as="section" variant="blur" key={s.id} id={s.id} aria-labelledby={`${s.id}-h`}>
                 <h2 id={`${s.id}-h`}>{i + 1}. {s.title}</h2>
                 {s.body}
-              </section>
+              </Reveal>
             ))}
           </div>
         </div>
