@@ -43,7 +43,7 @@ export default function CapabilitiesPage() {
                 <h2 className="h2">{p.headline}</h2>
                 <p className="lead">{p.intro}</p>
                 {p.flow ? <p className="flow-cue" style={{ marginTop: 18 }}>{p.flow}</p> : null}
-                <div className="btn-row" style={{ marginTop: 28 }}>
+                <div className="btn-pair">
                   <Link href={`/capabilities/${p.slug}`} className="btn btn-primary">Explore {p.title}</Link>
                   <Link href={cta.href} className="btn btn-outline">{p.ctaLabel}</Link>
                 </div>

@@ -431,3 +431,6 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 .def-list.compact .def-row { padding: 16px 0; gap: 4px 24px; }
 .def-list.compact .def-row h3 { flex: 1 1 100%; font-size: 16px; }
 .def-list.compact .def-row p { flex: 1 1 100%; font-size: 15px; line-height: 1.6; }
+/* Two stacked buttons of equal width */
+.btn-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 440px; margin-top: 28px; }
+.btn-pair .btn { justify-content: center; text-align: center; width: 100%; }
