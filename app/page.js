@@ -1,12 +1,11 @@
 import Link from 'next/link';
 import HeroDiagram from '@/components/HeroDiagram';
-import PhoneButton from '@/components/PhoneButton';
-import ServiceList from '@/components/ServiceList';
+import PracticeList from '@/components/PracticeList';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 import {
-  principles, supportingServices, solutions, industries, deliveryModels, talentRoles, ecosystem, insights,
+  cta, whoWeAre, principles, solutions, industries, engagementModels, talentRoles, howWeWork, ecosystem, insights, caseStudy,
 } from '@/lib/site';
 
 export const metadata = pageMetadata('home');
@@ -15,23 +14,24 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd('home')} />
-      {/* Hero: headline lines rise in on load, diagram zooms in */}
+
+      {/* 2.1 Hero: headline lines rise in on load, diagram zooms in */}
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow eyebrow-bar hero-fade">Advanced Cognitive Excellence</p>
             <h1 className="h1">
-              <span className="hero-line">Data Engineering.</span>
-              <span className="hero-line">ETL &amp; ELT.</span>
-              <span className="hero-line accent">Data Analytics.</span>
+              <span className="hero-line">Intelligence.</span>
+              <span className="hero-line">Engineering.</span>
+              <span className="hero-line accent">Security. Delivery.</span>
             </h1>
             <p className="lead hero-fade">
-              ACENEURONS builds reliable data pipelines, modern data platforms and analytics that turn raw data into
-              decisions, with the specialized data engineers to deliver them.
+              ACENEURONS helps organizations turn data into intelligence, modernize technology platforms, strengthen
+              digital security and access specialized engineering talent to build and deliver with confidence.
             </p>
             <div className="btn-row hero-fade-2">
-              <PhoneButton />
-              <Link href="/services" className="btn btn-outline">Explore Our Capabilities</Link>
+              <Link href={cta.href} className="btn btn-primary">{cta.label}</Link>
+              <Link href="/capabilities" className="btn btn-outline">Explore Our Capabilities</Link>
             </div>
           </div>
           <div className="hero-art hero-art-in">
@@ -40,16 +40,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Who we are: text slides in from the left, principles from the right one by one */}
+      {/* 2.2 Who we are */}
       <section id="who-we-are" className="section bg-mist">
         <div className="container split">
           <Reveal variant="left">
             <p className="eyebrow">Who we are</p>
-            <h2 className="h2">A data engineering and analytics company.</h2>
-            <p className="lead">
-              We design pipelines, build data platforms and deliver the reporting your teams rely on, and we bring the
-              specialized people needed to run them.
-            </p>
+            <h2 className="h2">A technology engineering and consulting company.</h2>
+            <p className="lead">{whoWeAre}</p>
             <Link href="/about" className="btn btn-outline mt-36">About Us</Link>
           </Reveal>
           <Reveal variant="right" stagger className="grid-2" style={{ paddingTop: 34 }}>
@@ -63,31 +60,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Services: heading rises, each service row slides in from the left in turn */}
+      {/* 2.3 Capabilities */}
       <section className="section">
         <div className="container">
           <Reveal>
-            <p className="eyebrow">Services Offered</p>
-            <h2 className="h2">Everything your data needs, end to end.</h2>
-            <p className="flow-label">SOURCES → ETL / ELT → PLATFORM → INSIGHTS</p>
+            <p className="eyebrow">Capabilities</p>
+            <h2 className="h2" style={{ marginBottom: 40 }}>Four practices, one engineering team.</h2>
           </Reveal>
-          <ServiceList />
-          <Reveal variant="fade">
-            <p className="note mt-24">Also supporting your data estate: {supportingServices.join(' · ')}</p>
-          </Reveal>
+          <PracticeList />
         </div>
       </section>
 
-      {/* Solutions: cards rise one after another */}
+      {/* 2.4 Solutions */}
       <section className="section bg-mist">
         <div className="container">
           <Reveal>
             <p className="eyebrow">Solutions</p>
-            <h2 className="h2" style={{ marginBottom: 48 }}>Data problems we solve.</h2>
+            <h2 className="h2" style={{ marginBottom: 48 }}>Capabilities that come together around your problem.</h2>
           </Reveal>
           <Reveal stagger className="grid-auto">
             {solutions.map((s) => (
-              <Link key={s.title} href="/solutions" className="card">
+              <Link key={s.id} href={`/solutions#${s.id}`} className="card">
                 <h3>{s.title}</h3>
                 <p>{s.line}</p>
               </Link>
@@ -96,7 +89,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Industries: chips pop in */}
+      {/* 2.5 Industries */}
       <section className="section-sm">
         <div className="container split" style={{ alignItems: 'center' }}>
           <Reveal variant="left">
@@ -105,29 +98,31 @@ export default function HomePage() {
           </Reveal>
           <Reveal variant="zoom" stagger className="chips">
             {industries.map((i) => (
-              <span key={i} className="chip chip-lg">{i}</span>
+              <Link key={i.id} href={`/industries#${i.id}`} className="chip chip-lg">{i.name}</Link>
             ))}
+            <Link href="/industries" className="chip chip-lg">and more</Link>
           </Reveal>
         </div>
       </section>
 
-      {/* Data talent: copy slides in, delivery models and roles pop in */}
+      {/* 2.6 Engineering Talent */}
       <section className="section bg-mist">
         <div className="container split">
           <Reveal variant="left">
-            <p className="eyebrow">Data Talent</p>
+            <p className="eyebrow">Engineering Talent</p>
             <h2 className="h2">The right expertise to move delivery forward.</h2>
             <p className="lead">
-              Access specialized data professionals across data engineering, ETL/ELT development and analytics, aligned
+              Access specialized technology professionals across Data, AI, Cloud, DevOps, Cybersecurity and QA, aligned
               to your project requirements and delivery model.
             </p>
             <p className="body" style={{ fontWeight: 600, color: 'var(--ink)' }}>
-              ACENEURONS provides both the data expertise and the engineering talent required to execute.
+              ACENEURONS provides both the technology expertise and the engineering talent required to execute.
             </p>
+            <Link href="/capabilities/engineering-talent" className="btn btn-outline mt-24">Request talent</Link>
           </Reveal>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
             <Reveal variant="right" stagger className="grid-2" style={{ gap: 12 }}>
-              {deliveryModels.map((m) => (
+              {engagementModels.map((m) => (
                 <div key={m} className="model">{m}</div>
               ))}
             </Reveal>
@@ -140,11 +135,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Ecosystem: groups fade up in turn */}
-      <section className="section-sm">
+      {/* 2.7 How we work */}
+      <section className="section">
         <div className="container">
           <Reveal>
-            <p className="eyebrow">Technology Ecosystem</p>
+            <p className="eyebrow">How we work</p>
+            <h2 className="h2" style={{ marginBottom: 40 }}>From problem to measured outcome.</h2>
+          </Reveal>
+          <Reveal variant="flip" stagger className="steps-strip">
+            {howWeWork.map((s) => (
+              <div key={s.title} className="step-card">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 2.8 Technology ecosystem (text until partner logos are approved) */}
+      <section className="section-sm bg-mist">
+        <div className="container">
+          <Reveal>
+            <p className="eyebrow">Technology ecosystem</p>
             <h2 className="h2 h2-sm" style={{ marginBottom: 36 }}>Platforms we engineer on.</h2>
           </Reveal>
           <Reveal stagger className="grid-auto eco" style={{ gap: 28 }}>
@@ -155,34 +168,35 @@ export default function HomePage() {
               </div>
             ))}
           </Reveal>
-          {/* TODO: replace with approved partner logos only. */}
         </div>
       </section>
 
-      {/* Case study: cards rise and their coloured top line draws in */}
-      <section className="section bg-mist">
-        <div className="container">
-          <Reveal>
-            <p className="eyebrow">Case Study</p>
-            <h2 className="h2 h2-sm" style={{ marginBottom: 36 }}>[Case study title]</h2>
-          </Reveal>
-          <Reveal stagger className="grid-auto">
-            {[
-              ['Problem', '[What the client faced]', '#065f46'],
-              ['Approach', '[How we engineered it]', '#047857'],
-              ['Technology', '[Platforms and tools]', '#10b981'],
-              ['Outcome', '[Measured result]', '#fbbf24'],
-            ].map(([label, text, color]) => (
-              <div key={label} className="card card-top" style={{ borderTopColor: color }}>
-                <p className="card-label">{label}</p>
-                <p>{text}</p>
-              </div>
-            ))}
-          </Reveal>
-        </div>
-      </section>
+      {/* 2.9 Case study: shown only once one is approved (lib/site.js) */}
+      {caseStudy ? (
+        <section className="section">
+          <div className="container">
+            <Reveal>
+              <p className="eyebrow">{caseStudy.label || 'Case study'}</p>
+              <h2 className="h2 h2-sm" style={{ marginBottom: 36 }}>{caseStudy.title}</h2>
+            </Reveal>
+            <Reveal stagger className="grid-auto">
+              {[
+                ['Problem', caseStudy.problem, '#142738'],
+                ['Approach', caseStudy.approach, '#0b7b57'],
+                ['Technology', caseStudy.technology, '#1dbe86'],
+                ['Outcome', caseStudy.outcome, '#0b7b57'],
+              ].map(([label, text, color]) => (
+                <div key={label} className="card card-top" style={{ borderTopColor: color }}>
+                  <p className="card-label">{label}</p>
+                  <p>{text}</p>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+      ) : null}
 
-      {/* Insights: cards rise one after another */}
+      {/* 2.10 Insights */}
       <section className="section">
         <div className="container">
           <Reveal style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: 16, marginBottom: 36 }}>

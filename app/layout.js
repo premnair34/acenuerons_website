@@ -44,7 +44,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#065f46',
+  themeColor: '#142738',
 };
 
 const siteJsonLd = [
@@ -57,7 +57,11 @@ const siteJsonLd = [
     logo: `${site.url}/logo.png`,
     slogan: site.tagline,
     description: site.description,
-    knowsAbout: ['Data Engineering', 'ETL', 'ELT', 'Data Analytics', 'Business Intelligence', 'Power BI', 'Data Warehousing'],
+    knowsAbout: ['Data Analytics', 'Artificial Intelligence', 'ETL', 'ELT', 'Cloud Engineering', 'Cybersecurity', 'DevOps', 'Engineering Talent'],
+    email: site.email,
+    telephone: site.phoneHref.replace('tel:', ''),
+    address: { '@type': 'PostalAddress', addressLocality: 'Ahmedabad', addressRegion: 'Gujarat', addressCountry: 'IN' },
+    areaServed: ['United States', 'Middle East', 'India'],
   },
   {
     '@context': 'https://schema.org',

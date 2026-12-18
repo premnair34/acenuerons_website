@@ -1,8 +1,8 @@
 import PageHero from '@/components/PageHero';
-import { insights } from '@/lib/site';
+import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
-import Reveal from '@/components/Reveal';
+import { insights } from '@/lib/site';
 
 export const metadata = pageMetadata('insights');
 
@@ -13,7 +13,7 @@ export default function InsightsPage() {
       <PageHero
         eyebrow="Insights"
         title="Technology perspectives."
-        lead="Articles, perspectives and case studies on data engineering, ETL/ELT and analytics."
+        lead="How our engineers think about data and AI, cloud modernization and security engineering."
       />
       <section className="section">
         <div className="container">

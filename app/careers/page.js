@@ -1,15 +1,16 @@
 import PageHero from '@/components/PageHero';
-import { site, talentRoles } from '@/lib/site';
+import ContactForm from '@/components/ContactForm';
+import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
-import Reveal from '@/components/Reveal';
+import { site, talentRoles } from '@/lib/site';
 
 export const metadata = pageMetadata('careers');
 
-// TODO: add real openings here, or connect a job board later.
+// TODO: add real openings here: { title, location, summary, datePosted: 'YYYY-MM-DD', employmentType }.
 const openings = [];
 
-// When real openings are added, each one is also published as a JobPosting for Google Jobs.
+// Each opening is also published as a JobPosting for Google Jobs.
 const schema = [
   breadcrumbJsonLd('careers'),
   ...openings.map((job) => ({
@@ -30,18 +31,19 @@ export default function CareersPage() {
       <JsonLd data={schema} />
       <PageHero
         eyebrow="Careers"
-        title="Engineer what's next with data."
-        lead="Join an engineering-led team that designs pipelines, builds data platforms and delivers analytics for enterprise clients."
+        title="Build technology that matters with engineers who care about the craft."
+        lead="We hire engineers and consultants in Data, AI, Cloud, DevOps and Cybersecurity."
       />
       <section className="section">
         <div className="container split">
           <Reveal variant="blur">
-            <p className="eyebrow">Open roles</p>
-            <h2 className="h2 h2-sm" style={{ marginBottom: 24 }}>Current openings</h2>
+            <p className="eyebrow">Working at Aceneurons</p>
+            <p className="lead" style={{ marginTop: 0 }}>[What working at ACENEURONS looks like: learning, certifications, client exposure.]</p>
+            <p className="eyebrow mt-36">Open roles</p>
             {openings.length === 0 ? (
               <p className="body">
-                There are no open roles listed right now. We are always glad to hear from talented data professionals:
-                send your CV to <a href={site.emailHref}>{site.email}</a>.
+                No specific roles are listed right now. Join our talent network and we will contact you when a role
+                matches your skills.
               </p>
             ) : (
               <div className="grid-auto-lg">
@@ -62,6 +64,21 @@ export default function CareersPage() {
                 <span key={r} className="chip chip-lg">{r}</span>
               ))}
             </Reveal>
+          </Reveal>
+        </div>
+      </section>
+      <section id="talent-network" className="section bg-mist">
+        <div className="container split">
+          <Reveal variant="clip">
+            <p className="eyebrow">Talent network</p>
+            <h2 className="h2">Join our talent network.</h2>
+            <p className="lead">
+              Tell us about your skills and experience. Please email your CV to{' '}
+              <a href={site.emailHref}>{site.email}</a> with your name in the subject.
+            </p>
+          </Reveal>
+          <Reveal variant="blur" style={{ flex: '2 1 520px' }}>
+            <ContactForm variant="talent" />
           </Reveal>
         </div>
       </section>

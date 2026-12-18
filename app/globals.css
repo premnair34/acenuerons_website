@@ -1,11 +1,11 @@
-/* Aceneurons brand palette: Emerald Gold Glow */
+/* Aceneurons brand palette (client content brief, section 0) */
 :root {
-  --ink: #053b30;        /* headings, text */
-  --pine: #065f46;       /* logo, dark bands */
-  --emerald: #047857;    /* buttons, links, labels */
-  --jade: #10b981;       /* graphics */
-  --gold: #fbbf24;       /* accents, CTA on dark */
-  --mist: #f5f8f7;       /* section backgrounds */
+  --ink: #142738;        /* dark navy: headings, text */
+  --pine: #142738;       /* dark navy: dark bands */
+  --emerald: #0b7b57;    /* deep green: primary, buttons, accents */
+  --jade: #1dbe86;       /* bright green: highlights on dark backgrounds, graphics */
+  --gold: #1dbe86;       /* legacy name, now bright green */
+  --mist: #f6f8f7;       /* light grey: alternate section background */
   --slate: #475569;      /* body text */
   --line: #e2e8f0;
   --white: #ffffff;
@@ -91,11 +91,11 @@ img { max-width: 100%; display: block; }
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
 .btn-primary { background: var(--emerald); color: var(--white); }
-.btn-primary:hover { background: var(--pine); color: var(--white); }
+.btn-primary:hover { background: #096447; color: var(--white); }
 .btn-outline { background: var(--white); color: var(--ink); border-color: var(--ink); font-weight: 600; }
 .btn-outline:hover { background: var(--ink); color: var(--white); }
-.btn-gold { background: var(--gold); color: var(--ink); }
-.btn-gold:hover { background: #f59e0b; color: var(--ink); }
+.btn-gold { background: var(--jade); color: var(--ink); }
+.btn-gold:hover { background: #ffffff; color: var(--ink); }
 .btn-sm { min-height: 44px; padding: 12px 20px; font-size: 15px; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 
@@ -198,16 +198,39 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 .cta-band { background: var(--pine); color: var(--white); }
 .cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; padding: 96px 24px; }
 .cta-inner h2 { margin: 0; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; }
-.cta-inner p { margin: 18px 0 0; font-size: 17px; color: #e6f4ee; }
+.cta-inner p { margin: 18px 0 0; font-size: 17px; color: #d5dee6; }
 
 /* Footer */
-.site-footer { background: var(--pine); color: #e6f4ee; border-top: 1px solid #1d7a5f; }
+.site-footer { background: #0e1d2b; color: #d5dee6; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .footer-nav a { color: var(--white); }
 .footer-nav a:hover { color: var(--gold); }
 
-.footer-legal { border-top: 1px solid #1d7a5f; padding-top: 20px; font-size: 13px; }
+.footer-legal { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 20px; font-size: 13px; }
+
+.footer-contact { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.footer-contact a { color: var(--white); }
+.footer-contact a:hover { color: var(--jade); }
+
+/* How we work strip */
+.steps-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; counter-reset: hw; }
+.step-card { position: relative; padding: 28px 24px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); counter-increment: hw; }
+.step-card::before { content: '0' counter(hw); display: block; margin-bottom: 14px; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; color: var(--jade); }
+.step-card h3 { margin: 0 0 8px; font-size: 19px; font-weight: 700; }
+.step-card p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--slate); }
+.step-card:not(:last-child)::after { content: '→'; position: absolute; right: -14px; top: 34px; font-size: 18px; color: var(--emerald); }
+@media (max-width: 720px) { .step-card::after { display: none; } }
+
+/* Detail blocks */
+.def-list { display: grid; gap: 0; }
+.def-row { display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 22px 0; border-top: 1px solid var(--line); }
+.def-row:last-child { border-bottom: 1px solid var(--line); }
+.def-row h3 { flex: 1 1 260px; margin: 0; font-size: 18px; font-weight: 700; }
+.def-row p { flex: 2 1 420px; margin: 0; font-size: 16px; line-height: 1.7; color: var(--slate); }
+.kv { display: grid; gap: 14px; }
+.kv p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--slate); }
+.kv strong { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--emerald); }
 
 /* Legal pages */
 .prose { max-width: 780px; }
@@ -265,7 +288,7 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
   background: var(--white);
 }
 .field textarea { min-height: 140px; resize: vertical; }
-.field input:focus, .field textarea:focus { border-color: var(--emerald); outline: none; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--emerald); outline: none; box-shadow: 0 0 0 3px rgba(29, 190, 134, 0.25); }
 .form-status { margin: 0; font-size: 15px; font-weight: 600; }
 .form-status.ok { color: var(--emerald); }
 .form-status.err { color: #b91c1c; }
@@ -358,7 +381,7 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 
 /* 3D tilt on hover for flip cards */
 .tilt { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.2s; }
-.tilt:hover { transform: perspective(900px) rotateX(4deg) translateY(-4px); box-shadow: 0 14px 30px rgba(5, 59, 48, 0.12); border-color: var(--jade); }
+.tilt:hover { transform: perspective(900px) rotateX(4deg) translateY(-4px); box-shadow: 0 14px 30px rgba(20, 39, 56, 0.12); border-color: var(--jade); }
 
 /* Subtle hover lift for interactive cards and chips */
 .chip { transition: border-color 0.2s, color 0.2s, transform 0.2s; }
@@ -402,3 +425,5 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .reveal.reveal-stagger.in > .tilt:hover { transform: perspective(900px) rotateX(4deg) translateY(-4px); }
 }
+.flow-cue { margin: 10px 0 0 !important; font-size: 13px !important; font-weight: 700; letter-spacing: 0.12em; color: var(--emerald) !important; }
+.service-head p.flow-cue { color: var(--emerald); }

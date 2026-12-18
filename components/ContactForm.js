@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { site } from '@/lib/site';
+import { site, areasOfInterest, talentRoles } from '@/lib/site';
 
 // The site is a static export (GitHub Pages), so the form posts to a form service.
 // Set NEXT_PUBLIC_FORM_ENDPOINT to your Formspree form URL, e.g. https://formspree.io/f/abcdwxyz
@@ -10,8 +10,11 @@ import { site } from '@/lib/site';
 const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function ContactForm() {
+// variant: 'contact' (Talk to Our Experts) or 'talent' (Careers talent network)
+export default function ContactForm({ variant = 'contact' }) {
+  const talent = variant === 'talent';
   const [status, setStatus] = useState({ state: 'idle', message: '' });
+  const id = (name) => `${variant}-${name}`;
 
   async function onSubmit(event) {
     event.preventDefault();
@@ -29,23 +32,26 @@ export default function ContactForm() {
     }
 
     const payload = {
+      form: talent ? 'Talent network' : 'Talk to Our Experts',
       name: data.name,
       email: data.email,
       company: data.company || '',
       phone: data.phone || '',
-      topic: data.topic || '',
+      area: data.area || '',
+      profile: data.profile || '',
       message: data.message,
       consent: `Given on ${new Date().toISOString()}`,
-      _subject: `New website enquiry: ${data.topic || 'General'} from ${data.name}`,
+      _subject: talent
+        ? `Talent network: ${data.area || 'General'} - ${data.name}`
+        : `Talk to Our Experts: ${data.area || 'General'} - ${data.name}`,
     };
 
     if (!ENDPOINT) {
       const body = Object.entries(payload)
-        .filter(([k]) => k !== '_subject')
+        .filter(([k, v]) => k !== '_subject' && v)
         .map(([k, v]) => `${k}: ${v}`)
         .join('\n');
-      const to = site.emailHref.replace('mailto:', '');
-      window.location.href = `mailto:${to}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `${site.emailHref}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`;
       setStatus({ state: 'ok', message: 'Your email app should open with your message. Please press send there.' });
       return;
     }
@@ -59,7 +65,12 @@ export default function ContactForm() {
       });
       if (!res.ok) throw new Error('send failed');
       form.reset();
-      setStatus({ state: 'ok', message: 'Thank you. Our team will get back to you shortly.' });
+      setStatus({
+        state: 'ok',
+        message: talent
+          ? 'Thank you. We have added you to our talent network.'
+          : `Thank you. An ACENEURONS engineer will respond within ${site.responseTime}.`,
+      });
     } catch {
       setStatus({ state: 'err', message: `We could not send your message. Please call ${site.phoneDisplay} or email ${site.email}.` });
     }
@@ -69,53 +80,58 @@ export default function ContactForm() {
     <form className="form" onSubmit={onSubmit}>
       <div className="form-row">
         <div className="field">
-          <label htmlFor="name">Full name *</label>
-          <input id="name" name="name" type="text" autoComplete="name" required maxLength={120} />
+          <label htmlFor={id('name')}>Name *</label>
+          <input id={id('name')} name="name" type="text" autoComplete="name" required maxLength={120} />
         </div>
         <div className="field">
-          <label htmlFor="email">Work email *</label>
-          <input id="email" name="email" type="email" autoComplete="email" required maxLength={160} />
+          <label htmlFor={id('email')}>{talent ? 'Email *' : 'Work email *'}</label>
+          <input id={id('email')} name="email" type="email" autoComplete="email" required maxLength={160} />
         </div>
       </div>
       <div className="form-row">
+        {talent ? (
+          <div className="field">
+            <label htmlFor={id('profile')}>LinkedIn or portfolio link</label>
+            <input id={id('profile')} name="profile" type="url" inputMode="url" placeholder="https://" maxLength={300} />
+          </div>
+        ) : (
+          <div className="field">
+            <label htmlFor={id('company')}>Company</label>
+            <input id={id('company')} name="company" type="text" autoComplete="organization" maxLength={160} />
+          </div>
+        )}
         <div className="field">
-          <label htmlFor="company">Company</label>
-          <input id="company" name="company" type="text" autoComplete="organization" maxLength={160} />
-        </div>
-        <div className="field">
-          <label htmlFor="phone">Phone</label>
-          <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={40} />
+          <label htmlFor={id('phone')}>Phone (optional)</label>
+          <input id={id('phone')} name="phone" type="tel" autoComplete="tel" maxLength={40} />
         </div>
       </div>
       <div className="field">
-        <label htmlFor="topic">What do you need help with?</label>
-        <select id="topic" name="topic" defaultValue="Data Engineering">
-          <option>Data Engineering</option>
-          <option>ETL &amp; ELT</option>
-          <option>Data Analytics &amp; BI</option>
-          <option>Data Talent</option>
-          <option>Something else</option>
+        <label htmlFor={id('area')}>{talent ? 'Area of expertise' : 'Area of interest'}</label>
+        <select id={id('area')} name="area" defaultValue={talent ? talentRoles[0] : areasOfInterest[0]}>
+          {(talent ? [...talentRoles, 'Other'] : areasOfInterest).map((a) => (
+            <option key={a}>{a}</option>
+          ))}
         </select>
       </div>
       <div className="field">
-        <label htmlFor="message">Tell us about your project *</label>
-        <textarea id="message" name="message" required maxLength={4000} />
+        <label htmlFor={id('message')}>{talent ? 'Tell us about your experience *' : 'How can we help? *'}</label>
+        <textarea id={id('message')} name="message" required maxLength={4000} />
       </div>
-      <label className="consent" htmlFor="consent">
-        <input id="consent" name="consent" type="checkbox" required />
+      <label className="consent" htmlFor={id('consent')}>
+        <input id={id('consent')} name="consent" type="checkbox" required />
         <span>
-          I agree that ACENEURONS may use these details to respond to my enquiry, as described in the{' '}
+          I agree that ACENEURONS may use these details to respond to me, as described in the{' '}
           <Link href="/privacy-policy">Privacy Policy</Link>. *
         </span>
       </label>
       {/* Hidden field that only bots fill in */}
       <div className="hp" aria-hidden="true">
-        <label htmlFor="website">Website</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={id('website')}>Website</label>
+        <input id={id('website')} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16 }}>
         <button type="submit" className="btn btn-primary" disabled={status.state === 'sending'}>
-          {status.state === 'sending' ? 'Sending…' : 'Send message'}
+          {status.state === 'sending' ? 'Sending…' : talent ? 'Join our talent network' : 'Talk to Our Experts'}
         </button>
         <p className={`form-status ${status.state === 'ok' ? 'ok' : status.state === 'err' ? 'err' : ''}`} role="status" aria-live="polite">
           {status.message}

@@ -3,8 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { nav, asset } from '@/lib/site';
-import PhoneButton from './PhoneButton';
+import { nav, asset, cta } from '@/lib/site';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -24,7 +23,7 @@ export default function Header() {
           aria-controls="site-nav"
           onClick={() => setOpen((v) => !v)}
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#053b30" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#142738" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
@@ -33,13 +32,15 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              aria-current={pathname === item.href ? 'page' : undefined}
+              aria-current={pathname && (pathname === item.href || pathname.startsWith(`${item.href}/`)) ? 'page' : undefined}
               onClick={() => setOpen(false)}
             >
               {item.label}
             </Link>
           ))}
-          <PhoneButton size="sm" />
+          <Link href={cta.href} className="btn btn-primary btn-sm" onClick={() => setOpen(false)}>
+            {cta.label}
+          </Link>
         </nav>
       </div>
     </header>

@@ -9,14 +9,14 @@ const links = [[0, 1], [0, 2], [1, 3], [2, 3], [1, 4], [0, 5], [3, 6], [2, 7], [
 function NetworkArt() {
   return (
     <svg viewBox="0 0 600 340" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <g stroke="#10b981" strokeWidth="1.5" opacity="0.45" className="signal">
+      <g stroke="#0b7b57" strokeWidth="1.5" opacity="0.45" className="signal">
         {links.map(([a, b], i) => (
           <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} />
         ))}
       </g>
       {nodes.map(([cx, cy, cls], i) => (
         <g key={i} className={cls}>
-          <circle cx={cx} cy={cy} r={i === 3 ? 12 : 7} fill={i === 3 ? '#fbbf24' : i % 2 ? '#10b981' : '#065f46'} className={i === 3 || i === 0 ? 'node-pulse' : undefined} opacity={i === 3 ? 1 : 0.8} />
+          <circle cx={cx} cy={cy} r={i === 3 ? 12 : 7} fill={i === 3 ? '#1dbe86' : i % 2 ? '#0b7b57' : '#142738'} className={i === 3 || i === 0 ? 'node-pulse' : undefined} opacity={i === 3 ? 1 : 0.8} />
         </g>
       ))}
     </svg>

@@ -1,11 +1,16 @@
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
-import { solutions, industries } from '@/lib/site';
+import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
-import Reveal from '@/components/Reveal';
+import { solutions, practices, cta } from '@/lib/site';
 
 export const metadata = pageMetadata('solutions');
+
+const practiceHref = (name) => {
+  const p = practices.find((x) => x.title === name);
+  return p ? `/capabilities/${p.slug}` : '/capabilities';
+};
 
 export default function SolutionsPage() {
   return (
@@ -13,36 +18,35 @@ export default function SolutionsPage() {
       <JsonLd data={breadcrumbJsonLd('solutions')} />
       <PageHero
         eyebrow="Solutions"
-        title="Data problems we solve."
-        lead="We start from the business problem, then bring together the engineering, platforms and people needed to solve it."
+        title="Start with the problem. We bring the right combination of practices."
+        lead="Each solution combines our practices around the situation you are in, with a clear approach and concrete deliverables."
       />
-      <section className="section">
-        <Reveal variant="flip" stagger className="container grid-auto-lg">
-          {solutions.map((s, i) => (
-            <article key={s.title} className="card card-top tilt" style={{ borderTopColor: ['#065f46', '#047857', '#10b981', '#fbbf24', '#065f46'][i] }}>
-              <h2 style={{ margin: '0 0 10px', fontSize: 22, fontWeight: 800 }}>{s.title}</h2>
-              <p style={{ fontWeight: 600, color: 'var(--ink)', marginBottom: 10 }}>{s.line}</p>
-              <p>{s.detail}</p>
-            </article>
-          ))}
-        </Reveal>
-      </section>
-      <section className="section-sm bg-mist">
-        <div className="container split" style={{ alignItems: 'center' }}>
-          <Reveal variant="clip">
-            <p className="eyebrow">Industries</p>
-            <h2 className="h2 h2-sm">Where we bring proven depth.</h2>
-          </Reveal>
-          <Reveal variant="zoom" stagger className="chips">
-            {industries.map((i) => (
-              <span key={i} className="chip chip-lg">{i}</span>
-            ))}
-          </Reveal>
-        </div>
-        <div className="container mt-36">
-          <Link href="/contact" className="btn btn-primary">Discuss your data challenge</Link>
-        </div>
-      </section>
+      {solutions.map((s, i) => (
+        <section key={s.id} id={s.id} className={`section${i % 2 ? ' bg-mist' : ''}`}>
+          <div className="container split">
+            <Reveal variant="clip">
+              <p className="eyebrow">0{i + 1}</p>
+              <h2 className="h2">{s.title}</h2>
+              <p className="lead">{s.line}</p>
+            </Reveal>
+            <Reveal variant="flip" stagger className="kv card tilt" style={{ padding: 28 }}>
+              <p><strong>The situation</strong>{s.situation}</p>
+              <p><strong>Our approach</strong>{s.approach}</p>
+              <p>
+                <strong>Practices involved</strong>
+                {s.practices.map((name, j) => (
+                  <span key={name}>
+                    {j ? ' · ' : ''}
+                    <Link href={practiceHref(name)}>{name}</Link>
+                  </span>
+                ))}
+              </p>
+              <p><strong>Typical deliverables</strong>{s.deliverables}</p>
+              <p><Link href={cta.href} className="btn btn-primary btn-sm" style={{ marginTop: 6 }}>{cta.label}</Link></p>
+            </Reveal>
+          </div>
+        </section>
+      ))}
     </>
   );
 }

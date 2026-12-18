@@ -5,20 +5,31 @@ Brand: Emerald Gold Glow palette, Montserrat font.
 
 ## Pages
 
+Content follows the client's Website Content Brief. Text in [square brackets] is still to be confirmed.
+
 | Route | Page |
 | --- | --- |
-| `/` | Home (hero with animated data-flow graphic, services, solutions, talent, insights) |
-| `/services` | Services Offered: Data Engineering, ETL & ELT, Data Analytics & BI, Data Talent |
-| `/solutions` | Data problems we solve, industries |
-| `/about` | About Us, principles, leadership placeholder |
-| `/careers` | Open roles (add them in `app/careers/page.js`) |
-| `/insights` | Articles and perspectives |
-| `/contact` | Contact Us: enquiry form with consent checkbox (sent through Formspree), phone, email, office, hours |
-| `/privacy-policy` | Privacy Policy (written for India's DPDP Act, 2023 and DPDP Rules, 2025) |
-| `/terms` | Terms & Conditions |
+| `/` | Home: hero, who we are, four practices, solutions, industries, engineering talent, how we work, ecosystem, insights |
+| `/capabilities` | Capabilities overview |
+| `/capabilities/data-analytics-ai` | Data Analytics & AI |
+| `/capabilities/cloud-engineering-modernization` | Cloud Engineering & Modernization |
+| `/capabilities/cybersecurity` | Cybersecurity |
+| `/capabilities/engineering-talent` | Engineering Talent |
+| `/solutions` | Five problem-led solutions (situation, approach, practices, deliverables) |
+| `/industries` | BFSI, Retail, Telecom, Healthcare, Airlines with focus areas |
+| `/insights` | Technology perspectives |
+| `/about` | Story, principles, where we operate (no leadership section, no founding year) |
+| `/careers` | Open roles and the talent-network form |
+| `/contact` | Talk to Our Experts form and contact details |
+| `/privacy-policy`, `/terms` | Legal drafts (DPDP Act, 2023) for lawyer review |
 
-The Privacy Policy and Terms are drafts. Fill in the bracketed company details in `lib/site.js`
-(legal name, address, Grievance Officer, jurisdiction city) and have them reviewed by a lawyer before launch.
+The home page case study is hidden until one is approved: set `caseStudy` in `lib/site.js` to show it.
+
+## Editing content
+
+Text, menu, practices, solutions, industries and contact details live in **`lib/site.js`**.
+Colours are CSS variables at the top of `app/globals.css` (brief palette: deep green #0B7B57,
+navy #142738, light grey #F6F8F7, bright green #1DBE86).
 
 ## SEO
 
