@@ -1,6 +1,6 @@
 import { site } from '@/lib/site';
 
-const routes = ['', '/services', '/solutions', '/about', '/careers', '/insights', '/contact'];
+const routes = ['', '/services', '/solutions', '/about', '/careers', '/insights', '/contact', '/privacy-policy', '/terms'];
 
 export default function sitemap() {
   const lastModified = new Date();

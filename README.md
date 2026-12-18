@@ -13,7 +13,12 @@ Brand: Emerald Gold Glow palette, Montserrat font.
 | `/about` | About Us, principles, leadership placeholder |
 | `/careers` | Open roles (add them in `app/careers/page.js`) |
 | `/insights` | Articles and perspectives |
-| `/contact` | Enquiry form (sends email through `/api/contact`) |
+| `/contact` | Contact Us: enquiry form with consent checkbox (sends email through `/api/contact`), phone, email, office, hours |
+| `/privacy-policy` | Privacy Policy (written for India's DPDP Act, 2023 and DPDP Rules, 2025) |
+| `/terms` | Terms & Conditions |
+
+The Privacy Policy and Terms are drafts. Fill in the bracketed company details in `lib/site.js`
+(legal name, address, Grievance Officer, jurisdiction city) and have them reviewed by a lawyer before launch.
 
 SEO extras are generated automatically: `/sitemap.xml`, `/robots.txt`, page titles and descriptions,
 Open Graph image, favicon and Organization schema.

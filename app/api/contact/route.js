@@ -36,6 +36,11 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Please add your name, a valid email and a message.' }, { status: 400 });
   }
 
+  if (body.consent !== 'on' && body.consent !== true) {
+    return NextResponse.json({ error: 'Please agree to the Privacy Policy so we can respond.' }, { status: 400 });
+  }
+  entry.consent = `Given on ${new Date().toISOString()}`;
+
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL || 'Aceneurons Website <onboarding@resend.dev>';

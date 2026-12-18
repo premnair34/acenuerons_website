@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { footerNav, site } from '@/lib/site';
+import { footerNav, legalNav, site } from '@/lib/site';
 import PhoneButton from './PhoneButton';
 
 export default function Footer() {
@@ -16,12 +16,21 @@ export default function Footer() {
       </section>
       <div className="site-footer">
         <div className="container footer-inner">
-          <span>
-            © {new Date().getFullYear()} {site.name} · {site.tagline}
-          </span>
           <nav className="footer-nav" aria-label="Footer">
             {footerNav.map((item) => (
               <Link key={item.href + item.label} href={item.href}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <div className="container footer-inner footer-legal">
+          <span>
+            © {new Date().getFullYear()} {site.name} · {site.tagline}
+          </span>
+          <nav className="footer-nav" aria-label="Legal">
+            {legalNav.map((item) => (
+              <Link key={item.href} href={item.href}>
                 {item.label}
               </Link>
             ))}

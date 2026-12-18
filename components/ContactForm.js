@@ -61,6 +61,13 @@ export default function ContactForm() {
         <label htmlFor="message">Tell us about your project *</label>
         <textarea id="message" name="message" required maxLength={4000} />
       </div>
+      <label className="consent" htmlFor="consent">
+        <input id="consent" name="consent" type="checkbox" required />
+        <span>
+          I agree that ACENEURONS may use these details to respond to my enquiry, as described in the{' '}
+          <a href="/privacy-policy">Privacy Policy</a>. *
+        </span>
+      </label>
       {/* Hidden field that only bots fill in */}
       <div className="hp" aria-hidden="true">
         <label htmlFor="website">Website</label>
