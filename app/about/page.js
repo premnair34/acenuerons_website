@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import { principles } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'About Us',
-  description: 'ACENEURONS Technologies is a data engineering and analytics company. Advanced Cognitive Excellence.',
-  alternates: { canonical: '/about' },
-};
+export const metadata = pageMetadata('about');
 
 const personality = [
   { title: 'Intelligent', text: 'We understand complex technology.' },
@@ -20,6 +18,7 @@ const personality = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd('about')} />
       <PageHero
         eyebrow="About Us"
         title="Advanced Cognitive Excellence."

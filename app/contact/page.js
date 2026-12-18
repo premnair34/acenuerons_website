@@ -2,16 +2,31 @@ import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import { PhoneIcon } from '@/components/PhoneButton';
 import { site } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Contact Us',
-  description: 'Talk to ACENEURONS about data engineering, ETL & ELT, data analytics or data talent.',
-  alternates: { canonical: '/contact' },
-};
+export const metadata = pageMetadata('contact');
+
+const schema = [
+  breadcrumbJsonLd('contact'),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contact ACENEURONS Technologies',
+    url: `${site.url}/contact`,
+    mainEntity: {
+      '@type': 'Organization',
+      name: site.name,
+      url: site.url,
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: site.phoneHref.replace('tel:', ''), areaServed: 'IN', availableLanguage: 'English' },
+    },
+  },
+];
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={schema} />
       <PageHero
         eyebrow="Contact Us"
         title="Talk to our data engineers."

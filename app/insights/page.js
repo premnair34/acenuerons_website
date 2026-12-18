@@ -1,15 +1,14 @@
 import PageHero from '@/components/PageHero';
 import { insights } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Insights',
-  description: 'Technology perspectives on data engineering, ETL & ELT and analytics from ACENEURONS Technologies.',
-  alternates: { canonical: '/insights' },
-};
+export const metadata = pageMetadata('insights');
 
 export default function InsightsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd('insights')} />
       <PageHero
         eyebrow="Insights"
         title="Technology perspectives."

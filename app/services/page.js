@@ -1,16 +1,29 @@
 import PageHero from '@/components/PageHero';
 import PhoneButton from '@/components/PhoneButton';
-import { services, supportingServices, ecosystem } from '@/lib/site';
+import { site, services, supportingServices, ecosystem } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Services Offered',
-  description: 'Data engineering, ETL & ELT, data analytics & BI, and specialized data talent from ACENEURONS Technologies.',
-  alternates: { canonical: '/services' },
-};
+export const metadata = pageMetadata('services');
+
+const schema = [
+  breadcrumbJsonLd('services'),
+  ...services.map((s) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.title,
+    description: s.summary,
+    serviceType: s.title,
+    provider: { '@type': 'Organization', name: site.name, url: site.url },
+    areaServed: 'Worldwide',
+    url: `${site.url}/services#${s.id}`,
+  })),
+];
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={schema} />
       <PageHero
         eyebrow="Services Offered"
         title="Everything your data needs, end to end."

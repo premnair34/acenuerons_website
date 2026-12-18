@@ -20,8 +20,22 @@ Brand: Emerald Gold Glow palette, Montserrat font.
 The Privacy Policy and Terms are drafts. Fill in the bracketed company details in `lib/site.js`
 (legal name, address, Grievance Officer, jurisdiction city) and have them reviewed by a lawyer before launch.
 
-SEO extras are generated automatically: `/sitemap.xml`, `/robots.txt`, page titles and descriptions,
-Open Graph image, favicon and Organization schema.
+## SEO
+
+Every page's title, description, keywords, canonical URL and sitemap priority are set in **`lib/seo.js`**.
+Adding a page there also adds it to the sitemap.
+
+- **Titles** stay under about 60 characters (`Page title | ACENEURONS`) so Google shows them in full.
+- **Social sharing** (LinkedIn, WhatsApp, X): Open Graph and Twitter tags with `public/og-image.png`.
+- **`/sitemap.xml`** and **`/robots.txt`** are generated automatically.
+- **Structured data (JSON-LD):** Organization and WebSite on every page, breadcrumbs per page,
+  Service entries on `/services`, ContactPage on `/contact`, and JobPosting on `/careers` once openings are added.
+- **Google Search Console:** set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, then submit `https://www.aceneurons.com/sitemap.xml`.
+
+## Animations
+
+Home page sections animate in as they scroll into view (`components/Reveal.js`, styles in `app/globals.css`).
+Animations are skipped for visitors who turn on "reduce motion", and content stays visible without JavaScript.
 
 ## Editing content
 

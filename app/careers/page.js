@@ -1,18 +1,32 @@
 import PageHero from '@/components/PageHero';
 import { site, talentRoles } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Careers',
-  description: 'Build data platforms, pipelines and analytics with ACENEURONS Technologies, an engineering-led data company.',
-  alternates: { canonical: '/careers' },
-};
+export const metadata = pageMetadata('careers');
 
 // TODO: add real openings here, or connect a job board later.
 const openings = [];
 
+// When real openings are added, each one is also published as a JobPosting for Google Jobs.
+const schema = [
+  breadcrumbJsonLd('careers'),
+  ...openings.map((job) => ({
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: job.title,
+    description: job.summary,
+    datePosted: job.datePosted,
+    employmentType: job.employmentType || 'FULL_TIME',
+    hiringOrganization: { '@type': 'Organization', name: site.name, sameAs: site.url },
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: job.location, addressCountry: 'IN' } },
+  })),
+];
+
 export default function CareersPage() {
   return (
     <>
+      <JsonLd data={schema} />
       <PageHero
         eyebrow="Careers"
         title="Engineer what's next with data."

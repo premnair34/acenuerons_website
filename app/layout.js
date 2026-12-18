@@ -2,7 +2,9 @@ import { Montserrat } from 'next/font/google';
 import Script from 'next/script';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import JsonLd from '@/components/JsonLd';
 import { site } from '@/lib/site';
+import { pages, BRAND } from '@/lib/seo';
 import './globals.css';
 
 const montserrat = Montserrat({
@@ -12,32 +14,58 @@ const montserrat = Montserrat({
   display: 'swap',
 });
 
+// Site-wide defaults. Each page overrides title, description, canonical and
+// social tags with pageMetadata() from lib/seo.js.
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Data Engineering, ETL & ELT, Data Analytics`,
-    template: `%s | ${site.name}`,
+    default: `${BRAND} | ${pages.home.title}`,
+    template: `%s | ${BRAND}`,
   },
   description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  },
   openGraph: {
     type: 'website',
     siteName: site.name,
-    title: site.name,
-    description: site.description,
-    url: site.url,
+    locale: 'en_IN',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: site.name }],
   },
-  twitter: { card: 'summary_large_image' },
-  alternates: { canonical: '/' },
+  twitter: { card: 'summary_large_image', images: ['/og-image.png'] },
+  // Paste the code from Google Search Console here to verify the site.
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined },
 };
 
-const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: site.name,
-  url: site.url,
-  logo: `${site.url}/logo.png`,
-  slogan: site.tagline,
+export const viewport = {
+  themeColor: '#065f46',
 };
+
+const siteJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: site.name,
+    alternateName: site.shortName,
+    url: site.url,
+    logo: `${site.url}/logo.png`,
+    slogan: site.tagline,
+    description: site.description,
+    knowsAbout: ['Data Engineering', 'ETL', 'ELT', 'Data Analytics', 'Business Intelligence', 'Power BI', 'Data Warehousing'],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: site.url,
+  },
+];
 
 export default function RootLayout({ children }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
@@ -47,10 +75,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main>{children}</main>
         <Footer />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
+        <JsonLd data={siteJsonLd} />
         {gaId ? (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" />

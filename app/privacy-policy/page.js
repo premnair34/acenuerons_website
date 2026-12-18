@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import LegalPage from '@/components/LegalPage';
 import { site } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Privacy Policy',
-  description: 'How ACENEURONS Technologies collects, uses and protects personal data.',
-  alternates: { canonical: '/privacy-policy' },
-};
+export const metadata = pageMetadata('privacy');
 
 const sections = [
   {
@@ -220,11 +218,14 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage
-      eyebrow="Privacy Policy"
-      title="Your privacy matters."
-      lead="How ACENEURONS collects, uses and protects personal data shared through this website."
-      sections={sections}
-    />
+    <>
+      <JsonLd data={breadcrumbJsonLd('privacy')} />
+      <LegalPage
+        eyebrow="Privacy Policy"
+        title="Your privacy matters."
+        lead="How ACENEURONS collects, uses and protects personal data shared through this website."
+        sections={sections}
+      />
+    </>
   );
 }

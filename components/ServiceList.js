@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { services } from '@/lib/site';
+import Reveal from './Reveal';
 
 export default function ServiceList({ linkBase = '/services' }) {
   return (
-    <div className="service-list">
+    <Reveal variant="left" stagger className="service-list">
       {services.map((s) => (
         <Link key={s.id} href={`${linkBase}#${s.id}`} className="service-row">
           <div className="service-head">
@@ -20,6 +21,6 @@ export default function ServiceList({ linkBase = '/services' }) {
           </div>
         </Link>
       ))}
-    </div>
+    </Reveal>
   );
 }

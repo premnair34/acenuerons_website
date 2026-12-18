@@ -141,6 +141,7 @@ img { max-width: 100%; display: block; }
 .mt-36 { margin-top: 36px; }
 .mt-24 { margin-top: 24px; }
 
+.hero-line { display: block; }
 .principle h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
 .principle p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--slate); }
 
@@ -269,6 +270,54 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 .form-status.ok { color: var(--emerald); }
 .form-status.err { color: #b91c1c; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Scroll reveal animations (components/Reveal.js).
+   Only hidden when scripting is on, so content is never lost without JavaScript. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal:not(.reveal-stagger),
+  .reveal.reveal-stagger > * {
+    opacity: 0;
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, color 0.2s;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-up:not(.reveal-stagger), .reveal.reveal-up.reveal-stagger > * { transform: translateY(32px); }
+  .reveal-left:not(.reveal-stagger), .reveal.reveal-left.reveal-stagger > * { transform: translateX(-40px); }
+  .reveal-right:not(.reveal-stagger), .reveal.reveal-right.reveal-stagger > * { transform: translateX(40px); }
+  .reveal-zoom:not(.reveal-stagger), .reveal.reveal-zoom.reveal-stagger > * { transform: scale(0.92); }
+  .reveal.in:not(.reveal-stagger),
+  .reveal.reveal-stagger.in > * { opacity: 1; transform: none; }
+  .reveal.reveal-stagger.in > .chip:hover, .reveal.reveal-stagger.in > .model:hover, .reveal.reveal-stagger.in > a.card:hover { transform: translateY(-2px); }
+  .reveal.reveal-stagger > :nth-child(2) { transition-delay: calc(var(--reveal-delay, 0ms) + 90ms); }
+  .reveal.reveal-stagger > :nth-child(3) { transition-delay: calc(var(--reveal-delay, 0ms) + 180ms); }
+  .reveal.reveal-stagger > :nth-child(4) { transition-delay: calc(var(--reveal-delay, 0ms) + 270ms); }
+  .reveal.reveal-stagger > :nth-child(5) { transition-delay: calc(var(--reveal-delay, 0ms) + 360ms); }
+  .reveal.reveal-stagger > :nth-child(6) { transition-delay: calc(var(--reveal-delay, 0ms) + 450ms); }
+  .reveal.reveal-stagger > :nth-child(7) { transition-delay: calc(var(--reveal-delay, 0ms) + 540ms); }
+  .reveal.reveal-stagger > :nth-child(8) { transition-delay: calc(var(--reveal-delay, 0ms) + 630ms); }
+  .reveal.reveal-stagger > :nth-child(n + 9) { transition-delay: calc(var(--reveal-delay, 0ms) + 720ms); }
+
+  /* Hero: headline lines rise one after another on page load */
+  .hero-line { animation: heroIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .hero-line:nth-child(2) { animation-delay: 0.12s; }
+  .hero-line:nth-child(3) { animation-delay: 0.24s; }
+  .hero-fade { animation: heroIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+  .hero-fade-2 { animation: heroIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both; }
+  .hero-art-in { animation: heroArt 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+
+  /* Case study cards: coloured top line draws in */
+  .reveal-stagger.in > .card-top { animation: topLine 0.9s ease both; }
+}
+@keyframes heroIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes heroArt { from { opacity: 0; transform: scale(0.9) translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes topLine { from { border-top-color: var(--line); } }
+
+/* Subtle hover lift for interactive cards and chips */
+.chip { transition: border-color 0.2s, color 0.2s, transform 0.2s; }
+.chips .chip:hover { border-color: var(--jade); color: var(--emerald); transform: translateY(-2px); }
+.model { transition: border-color 0.2s, transform 0.2s; }
+.model:hover { border-color: var(--jade); transform: translateY(-2px); }
+.principle h3::before { content: ''; display: block; width: 24px; height: 3px; margin-bottom: 12px; border-radius: 2px; background: var(--gold); transition: width 0.3s; }
+.principle:hover h3::before { width: 48px; }
 
 /* Hero diagram animation */
 .flow { stroke-dasharray: 3 7; animation: dash 1.6s linear infinite; }

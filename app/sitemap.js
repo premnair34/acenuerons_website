@@ -1,13 +1,13 @@
 import { site } from '@/lib/site';
+import { pages } from '@/lib/seo';
 
-const routes = ['', '/services', '/solutions', '/about', '/careers', '/insights', '/contact', '/privacy-policy', '/terms'];
-
+// Generates /sitemap.xml from the page list in lib/seo.js, so every page is included automatically.
 export default function sitemap() {
   const lastModified = new Date();
-  return routes.map((path) => ({
-    url: `${site.url}${path}`,
+  return Object.values(pages).map((p) => ({
+    url: `${site.url}${p.path === '/' ? '' : p.path}`,
     lastModified,
-    changeFrequency: path === '' ? 'weekly' : 'monthly',
-    priority: path === '' ? 1 : 0.7,
+    changeFrequency: p.changeFrequency,
+    priority: p.priority,
   }));
 }

@@ -1,16 +1,15 @@
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import { solutions, industries } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Solutions',
-  description: 'Data platform modernization, ETL/ELT modernization, analytics and reporting, data quality and governance, and AI-ready data.',
-  alternates: { canonical: '/solutions' },
-};
+export const metadata = pageMetadata('solutions');
 
 export default function SolutionsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd('solutions')} />
       <PageHero
         eyebrow="Solutions"
         title="Data problems we solve."

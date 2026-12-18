@@ -1,12 +1,10 @@
 import Link from 'next/link';
 import LegalPage from '@/components/LegalPage';
 import { site } from '@/lib/site';
+import JsonLd from '@/components/JsonLd';
+import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Terms & Conditions',
-  description: 'The terms that apply to your use of the ACENEURONS Technologies website.',
-  alternates: { canonical: '/terms' },
-};
+export const metadata = pageMetadata('terms');
 
 const sections = [
   {
@@ -165,11 +163,14 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <LegalPage
-      eyebrow="Terms & Conditions"
-      title="Terms of use."
-      lead="The terms that apply when you use the ACENEURONS website."
-      sections={sections}
-    />
+    <>
+      <JsonLd data={breadcrumbJsonLd('terms')} />
+      <LegalPage
+        eyebrow="Terms & Conditions"
+        title="Terms of use."
+        lead="The terms that apply when you use the ACENEURONS website."
+        sections={sections}
+      />
+    </>
   );
 }
