@@ -427,3 +427,7 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 }
 .flow-cue { margin: 10px 0 0 !important; font-size: 13px !important; font-weight: 700; letter-spacing: 0.12em; color: var(--emerald) !important; }
 .service-head p.flow-cue { color: var(--emerald); }
+/* Compact definition list used on the Capabilities overview */
+.def-list.compact .def-row { padding: 16px 0; gap: 4px 24px; }
+.def-list.compact .def-row h3 { flex: 1 1 100%; font-size: 16px; }
+.def-list.compact .def-row p { flex: 1 1 100%; font-size: 15px; line-height: 1.6; }
