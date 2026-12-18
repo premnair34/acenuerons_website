@@ -1,0 +1,33 @@
+import Link from 'next/link';
+import { footerNav, site } from '@/lib/site';
+import PhoneButton from './PhoneButton';
+
+export default function Footer() {
+  return (
+    <footer>
+      <section className="cta-band" aria-labelledby="cta-heading">
+        <div className="container cta-inner">
+          <div style={{ flex: '1 1 520px', minWidth: 0 }}>
+            <h2 id="cta-heading">Let&apos;s Solve Your Next Technology Challenge</h2>
+            <p>Talk to data engineers who understand the problem.</p>
+          </div>
+          <PhoneButton variant="gold" />
+        </div>
+      </section>
+      <div className="site-footer">
+        <div className="container footer-inner">
+          <span>
+            © {new Date().getFullYear()} {site.name} · {site.tagline}
+          </span>
+          <nav className="footer-nav" aria-label="Footer">
+            {footerNav.map((item) => (
+              <Link key={item.href + item.label} href={item.href}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </footer>
+  );
+}
