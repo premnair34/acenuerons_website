@@ -31,7 +31,7 @@ const sections = [
       <>
         <h3>Information you give us</h3>
         <ul>
-          <li><strong>Contact form:</strong> your name, work email, company, phone number, the topic you choose and your message.</li>
+          <li><strong>Contact form:</strong> your name, email address, company, phone number, the topic you choose and your message.</li>
           <li><strong>Job applications:</strong> your CV and the details you include when you email us about a role.</li>
           <li><strong>Emails and calls:</strong> anything you share when you contact us directly.</li>
         </ul>

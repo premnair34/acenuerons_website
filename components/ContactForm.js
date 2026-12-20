@@ -84,7 +84,7 @@ export default function ContactForm({ variant = 'contact' }) {
           <input id={id('name')} name="name" type="text" autoComplete="name" required maxLength={120} />
         </div>
         <div className="field">
-          <label htmlFor={id('email')}>{talent ? 'Email *' : 'Work email *'}</label>
+          <label htmlFor={id('email')}>Email *</label>
           <input id={id('email')} name="email" type="email" autoComplete="email" required maxLength={160} />
         </div>
       </div>
