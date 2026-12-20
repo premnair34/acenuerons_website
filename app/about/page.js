@@ -3,7 +3,7 @@ import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
-import { principles, site, cta } from '@/lib/site';
+import { principles, site, cta, trustPoints } from '@/lib/site';
 
 export const metadata = pageMetadata('about');
 
@@ -37,11 +37,11 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
-      <section className="section bg-mist">
+      <section id="values" className="section bg-mist">
         <div className="container">
           <Reveal variant="clip">
-            <p className="eyebrow">What guides us</p>
-            <h2 className="h2" style={{ marginBottom: 40 }}>Four principles.</h2>
+            <p className="eyebrow">Our values</p>
+            <h2 className="h2" style={{ marginBottom: 40 }}>What guides every engagement.</h2>
           </Reveal>
           <Reveal variant="flip" stagger className="grid-auto">
             {principles.map((p) => (
@@ -53,12 +53,17 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
-      <section className="section-sm">
+      <section id="location" className="section">
         <div className="container split" style={{ alignItems: 'center' }}>
           <Reveal variant="left">
-            <p className="eyebrow">Where we operate</p>
+            <p className="eyebrow">Location</p>
             <h2 className="h2 h2-sm">Headquartered in Ahmedabad, India.</h2>
             <p className="lead">Serving clients across {site.regions}.</p>
+            <p className="body" style={{ marginTop: 16 }}>
+              <strong>Registered address</strong>
+              <br />
+              {site.legalName}, {site.address}
+            </p>
           </Reveal>
           <Reveal variant="zoom" stagger className="chips">
             <span className="chip chip-lg">USA</span>
@@ -66,8 +71,22 @@ export default function AboutPage() {
             <span className="chip chip-lg">India</span>
           </Reveal>
         </div>
-        <div className="container mt-36">
-          <Reveal variant="zoom">
+      </section>
+      <section id="trust" className="section bg-mist">
+        <div className="container">
+          <Reveal variant="clip">
+            <p className="eyebrow">Trust</p>
+            <h2 className="h2" style={{ marginBottom: 40 }}>Why clients trust us with their platforms.</h2>
+          </Reveal>
+          <Reveal variant="up" stagger className="grid-auto">
+            {trustPoints.map((t) => (
+              <div key={t.title} className="card">
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </div>
+            ))}
+          </Reveal>
+          <Reveal variant="zoom" className="mt-36">
             <Link href={cta.href} className="btn btn-primary">{cta.label}</Link>
           </Reveal>
         </div>
