@@ -25,7 +25,6 @@ export default function CapabilitiesPage() {
           <Reveal variant="zoom" stagger className="grid-auto">
             {practices.map((p) => (
               <a key={p.slug} href={`#${p.slug}`} className="card tilt" style={{ display: 'block', color: 'var(--ink)' }}>
-                <p className="card-label">{p.number}</p>
                 <h3>{p.title}</h3>
                 <p>{p.promise}</p>
               </a>
@@ -39,7 +38,7 @@ export default function CapabilitiesPage() {
           <div className="container">
             <div className="split">
               <Reveal variant="clip">
-                <p className="eyebrow">{p.number} · {p.title}</p>
+                <p className="eyebrow">{p.title}</p>
                 <h2 className="h2">{p.headline}</h2>
                 <p className="lead">{p.intro}</p>
                 {p.flow ? <p className="flow-cue" style={{ marginTop: 18 }}>{p.flow}</p> : null}

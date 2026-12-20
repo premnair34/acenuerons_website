@@ -40,7 +40,7 @@ export default async function PracticePage({ params }) {
   return (
     <>
       <JsonLd data={schema} />
-      <PageHero eyebrow={`${p.number} · ${p.title}`} title={p.headline} lead={p.intro} />
+      <PageHero eyebrow={p.title} title={p.headline} lead={p.intro} />
 
       <section className="section">
         <div className="container">
@@ -105,7 +105,6 @@ export default async function PracticePage({ params }) {
           <Reveal variant="flip" stagger className="grid-auto-lg">
             {others.map((o) => (
               <Link key={o.slug} href={`/capabilities/${o.slug}`} className="card tilt">
-                <p className="card-label">{o.number}</p>
                 <h3>{o.title}</h3>
                 <p>{o.promise}</p>
               </Link>
