@@ -103,3 +103,23 @@ The site is a static export (`output: 'export'` in `next.config.mjs`). Every pus
 1. In Vercel: **Project → Settings → Domains**, add `aceneurons.com` and `www.aceneurons.com`.
 2. Vercel shows the DNS records to add. In BigRock: **Manage Orders → List/Search Orders → domain → DNS Management → Manage DNS**, add the **A record** for the bare domain and the **CNAME** for `www` exactly as Vercel shows them, and remove any old A record for the bare domain.
 3. Wait for DNS to update (usually under an hour, up to a day). Vercel issues the HTTPS certificate automatically.
+
+## Hosting on Netlify (forms email through Microsoft 365)
+
+The site runs as a full Next.js app on Netlify so the forms can use our own API routes:
+
+- `POST /api/contact/`: "Consult an Expert" enquiries, emailed to `CONTACT_TO` (info@aceneurons.com).
+- `POST /api/careers/`: careers profiles with an optional CV (PDF/Word, max 3 MB), emailed to `CAREERS_TO` (careers@aceneurons.com).
+
+Mail is sent with the Microsoft Graph API (`lib/mailer.js`), not SMTP, because Microsoft is turning off
+SMTP basic authentication. One-time setup in Microsoft 365 / Entra admin:
+
+1. Entra ID > App registrations > New registration (single tenant). Note the Tenant ID and Client ID.
+2. Certificates & secrets > New client secret. Note the value.
+3. API permissions > Microsoft Graph > Application permissions > `Mail.Send` > Grant admin consent.
+4. Limit the app to the sending mailbox (Exchange RBAC for Applications or an application access policy).
+5. In Netlify > Site configuration > Environment variables set `MS_TENANT_ID`, `MS_CLIENT_ID`,
+   `MS_CLIENT_SECRET`, `MAIL_FROM`, `CONTACT_TO`, `CAREERS_TO` and `NEXT_PUBLIC_SITE_URL`.
+
+`netlify.toml` sets `NEXT_PUBLIC_FORMS_API=1`. The GitHub Pages workflow still builds a static copy
+(`STATIC_EXPORT=1`, API routes removed), where the forms fall back to Web3Forms/FormSubmit.

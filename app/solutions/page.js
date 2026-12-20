@@ -25,7 +25,6 @@ export default function SolutionsPage() {
         <section key={s.id} id={s.id} className={`section${i % 2 ? ' bg-mist' : ''}`}>
           <div className="container split">
             <Reveal variant="clip">
-              <p className="eyebrow">0{i + 1}</p>
               <h2 className="h2">{s.title}</h2>
               <p className="lead">{s.line}</p>
             </Reveal>

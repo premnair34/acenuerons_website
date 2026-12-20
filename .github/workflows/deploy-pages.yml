@@ -30,9 +30,14 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      # GitHub Pages only serves static files, so the API routes (Netlify-only) are left out here.
+      - name: Remove server-only API routes
+        run: rm -rf app/api
+
       - name: Build static site
         run: npm run build
         env:
+          STATIC_EXPORT: '1'
           # base_path is "/acenuerons_website" on github.io, empty on a custom domain.
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           # Repository variables (Settings > Secrets and variables > Actions > Variables) override these.

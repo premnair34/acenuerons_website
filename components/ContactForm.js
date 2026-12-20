@@ -2,15 +2,21 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { site, areasOfInterest, talentRoles } from '@/lib/site';
+import { site, areasOfInterest, talentRoles, basePath } from '@/lib/site';
 
-// The site is a static export (GitHub Pages), so the form posts to a form service that emails
-// each submission to the inbox the service is set up for:
+// On a server host (Netlify, NEXT_PUBLIC_FORMS_API=1) the form posts to our own /api/contact route,
+// which emails the enquiry through Microsoft 365 (lib/mailer.js).
+// On the static GitHub Pages build there is no server, so it falls back to a form service:
 //   - Web3Forms (default): set NEXT_PUBLIC_WEB3FORMS_KEY to the access key from web3forms.com
 //   - or Formspree: set NEXT_PUBLIC_FORM_ENDPOINT to the form URL, e.g. https://formspree.io/f/abcdwxyz
 // With neither, the form opens the visitor's email app with the message filled in.
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '';
-const ENDPOINT = WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
+const USE_API = process.env.NEXT_PUBLIC_FORMS_API === '1';
+const WEB3FORMS_KEY = USE_API ? '' : process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '';
+const ENDPOINT = USE_API
+  ? `${basePath}/api/contact/`
+  : WEB3FORMS_KEY
+    ? 'https://api.web3forms.com/submit'
+    : process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // variant: 'contact' (Consult an Expert) or 'talent' (Careers talent network)
@@ -48,7 +54,9 @@ export default function ContactForm({ variant = 'contact' }) {
         ? `Careers profile: ${data.area || 'General'} - ${data.name}`
         : `Consult an Expert: ${data.area || 'General'} - ${data.name}`,
     };
-    const body = WEB3FORMS_KEY
+    const body = USE_API
+      ? { ...data, consent: data.consent }
+      : WEB3FORMS_KEY
       ? {
           access_key: WEB3FORMS_KEY,
           subject: payload._subject,
@@ -76,7 +84,7 @@ export default function ContactForm({ variant = 'contact' }) {
         body: JSON.stringify(body),
       });
       const result = await res.json().catch(() => ({}));
-      if (!res.ok || result.success === false) throw new Error('send failed');
+      if (!res.ok || result.success === false || result.ok === false) throw new Error(result.error || 'send failed');
       form.reset();
       setStatus({
         state: 'ok',

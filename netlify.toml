@@ -1,0 +1,11 @@
+# Netlify hosting (full Next.js with the /api/contact and /api/careers email routes).
+# Netlify detects Next.js and uses its Next.js runtime automatically.
+# Set the secrets (MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET, MAIL_FROM, CONTACT_TO, CAREERS_TO,
+# NEXT_PUBLIC_SITE_URL) in Netlify > Site configuration > Environment variables, not in this file.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_PUBLIC_FORMS_API = "1"
