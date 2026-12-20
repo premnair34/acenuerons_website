@@ -13,7 +13,7 @@ const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: 'Talk to Our Experts',
+    name: 'Consult an Expert',
     url: `${site.url}/contact/`,
     mainEntity: {
       '@type': 'Organization',
@@ -31,7 +31,7 @@ export default function ContactPage() {
     <>
       <JsonLd data={schema} />
       <PageHero
-        eyebrow="Talk to Our Experts"
+        eyebrow="Consult an Expert"
         title="Talk to engineers who understand the problem."
         lead="Tell us about your data, platforms, security or team needs. An ACENEURONS engineer will get back to you."
       />

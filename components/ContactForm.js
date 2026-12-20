@@ -13,7 +13,7 @@ const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '';
 const ENDPOINT = WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// variant: 'contact' (Talk to Our Experts) or 'talent' (Careers talent network)
+// variant: 'contact' (Consult an Expert) or 'talent' (Careers talent network)
 export default function ContactForm({ variant = 'contact' }) {
   const talent = variant === 'talent';
   const [status, setStatus] = useState({ state: 'idle', message: '' });
@@ -35,7 +35,7 @@ export default function ContactForm({ variant = 'contact' }) {
     }
 
     const payload = {
-      form: talent ? 'Talent network' : 'Talk to Our Experts',
+      form: talent ? 'Talent network' : 'Consult an Expert',
       name: data.name,
       email: data.email,
       company: data.company || '',
@@ -46,7 +46,7 @@ export default function ContactForm({ variant = 'contact' }) {
       consent: `Given on ${new Date().toISOString()}`,
       _subject: talent
         ? `Talent network: ${data.area || 'General'} - ${data.name}`
-        : `Talk to Our Experts: ${data.area || 'General'} - ${data.name}`,
+        : `Consult an Expert: ${data.area || 'General'} - ${data.name}`,
     };
     const body = WEB3FORMS_KEY
       ? {
@@ -144,7 +144,7 @@ export default function ContactForm({ variant = 'contact' }) {
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16 }}>
         <button type="submit" className="btn btn-primary" disabled={status.state === 'sending'}>
-          {status.state === 'sending' ? 'Sending…' : talent ? 'Join our talent network' : 'Talk to Our Experts'}
+          {status.state === 'sending' ? 'Sending…' : talent ? 'Join our talent network' : 'Consult an Expert'}
         </button>
         <p className={`form-status ${status.state === 'ok' ? 'ok' : status.state === 'err' ? 'err' : ''}`} role="status" aria-live="polite">
           {status.message}
