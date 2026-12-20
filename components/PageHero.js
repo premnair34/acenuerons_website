@@ -23,7 +23,7 @@ function NetworkArt() {
   );
 }
 
-export default function PageHero({ eyebrow, title, lead }) {
+export default function PageHero({ eyebrow, title, lead, children }) {
   return (
     <section className="page-hero">
       <div className="page-hero-art">
@@ -33,6 +33,7 @@ export default function PageHero({ eyebrow, title, lead }) {
         <p className="eyebrow eyebrow-bar">{eyebrow}</p>
         <h1 className="h1" style={{ maxWidth: 820 }}>{title}</h1>
         {lead ? <p className="lead">{lead}</p> : null}
+        {children}
       </div>
     </section>
   );

@@ -25,24 +25,78 @@ const schema = [
   })),
 ];
 
+// Content from the client's careers copy (20 Dec).
+const whyJoin = [
+  'Work on Meaningful Technology',
+  'Learn Continuously',
+  'Take Ownership',
+  'Grow with the Company',
+  'Build Globally',
+];
+const attributes = [
+  'Curious',
+  'Technically strong',
+  'Collaborative',
+  'Accountable',
+  'Adaptable',
+  'Customer-focused',
+  'Passionate about engineering',
+];
+
 export default function CareersPage() {
   return (
     <>
       <JsonLd data={schema} />
       <PageHero
         eyebrow="Careers"
-        title="Build technology that matters with engineers who care about the craft."
-        lead="We hire engineers and consultants in Data, AI, Cloud, DevOps and Cybersecurity."
-      />
+        title="Build What Comes Next."
+        lead="ACENEURONS is building an engineering culture where people can work across technologies, industries and challenging business problems."
+      >
+        <div className="btn-duo">
+          <a href="#open-positions" className="btn btn-primary">View Open Positions</a>
+          <a href="#talent-network" className="btn btn-outline">Send Your Profile</a>
+        </div>
+      </PageHero>
+
       <section className="section">
+        <div className="container">
+          <Reveal variant="clip">
+            <p className="eyebrow">Why join us</p>
+            <h2 className="h2" style={{ marginBottom: 40 }}>Why Join ACENEURONS?</h2>
+          </Reveal>
+          <Reveal variant="up" stagger className="grid-auto why-join">
+            {whyJoin.map((w, i) => (
+              <div key={w} className="card">
+                <p className="card-label">{String(i + 1).padStart(2, '0')}</p>
+                <h3>{w}</h3>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section bg-mist">
+        <div className="container split" style={{ alignItems: 'center' }}>
+          <Reveal variant="left">
+            <p className="eyebrow">Who we look for</p>
+            <h2 className="h2">Ideal Candidate Attributes</h2>
+          </Reveal>
+          <Reveal variant="zoom" stagger className="chips">
+            {attributes.map((a) => (
+              <span key={a} className="chip chip-lg">{a}</span>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="open-positions" className="section">
         <div className="container split">
           <Reveal variant="blur">
-            <p className="eyebrow">Working at Aceneurons</p>
-            <p className="lead" style={{ marginTop: 0 }}>[What working at ACENEURONS looks like: learning, certifications, client exposure.]</p>
-            <p className="eyebrow mt-36">Open roles</p>
+            <p className="eyebrow">Open positions</p>
+            <h2 className="h2 h2-sm">Current openings</h2>
             {openings.length === 0 ? (
               <p className="body">
-                No specific roles are listed right now. Join our talent network and we will contact you when a role
+                No specific roles are listed right now. Send your profile and we will contact you when a role
                 matches your skills.
               </p>
             ) : (
@@ -67,13 +121,14 @@ export default function CareersPage() {
           </Reveal>
         </div>
       </section>
+
       <section id="talent-network" className="section bg-mist">
         <div className="container split">
           <Reveal variant="clip">
             <p className="eyebrow">Talent network</p>
-            <h2 className="h2">Join our talent network.</h2>
+            <h2 className="h2">Send Your Profile</h2>
             <p className="lead">
-              Tell us about your skills and experience. Please email your CV to{' '}
+              Tell us about your skills and experience. You can also email your CV to{' '}
               <a href={site.emailHref}>{site.email}</a> with your name in the subject.
             </p>
           </Reveal>

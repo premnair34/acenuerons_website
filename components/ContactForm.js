@@ -35,7 +35,7 @@ export default function ContactForm({ variant = 'contact' }) {
     }
 
     const payload = {
-      form: talent ? 'Talent network' : 'Consult an Expert',
+      form: talent ? 'Careers profile' : 'Consult an Expert',
       name: data.name,
       email: data.email,
       company: data.company || '',
@@ -45,7 +45,7 @@ export default function ContactForm({ variant = 'contact' }) {
       message: data.message,
       consent: `Given on ${new Date().toISOString()}`,
       _subject: talent
-        ? `Talent network: ${data.area || 'General'} - ${data.name}`
+        ? `Careers profile: ${data.area || 'General'} - ${data.name}`
         : `Consult an Expert: ${data.area || 'General'} - ${data.name}`,
     };
     const body = WEB3FORMS_KEY
@@ -81,7 +81,7 @@ export default function ContactForm({ variant = 'contact' }) {
       setStatus({
         state: 'ok',
         message: talent
-          ? 'Thank you. We have added you to our talent network.'
+          ? 'Thank you. We have received your profile and will be in touch when a role matches your skills.'
           : `Thank you. An ACENEURONS engineer will respond within ${site.responseTime}.`,
       });
     } catch {
@@ -144,7 +144,7 @@ export default function ContactForm({ variant = 'contact' }) {
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16 }}>
         <button type="submit" className="btn btn-primary" disabled={status.state === 'sending'}>
-          {status.state === 'sending' ? 'Sending…' : talent ? 'Join our talent network' : 'Consult an Expert'}
+          {status.state === 'sending' ? 'Sending…' : talent ? 'Send Your Profile' : 'Consult an Expert'}
         </button>
         <p className={`form-status ${status.state === 'ok' ? 'ok' : status.state === 'err' ? 'err' : ''}`} role="status" aria-live="polite">
           {status.message}
