@@ -52,7 +52,7 @@ export default function Header() {
     <header className="site-header">
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="Aceneurons Technologies home" onClick={closeAll}>
-          <img src={asset('/logo.png')} alt="Aceneurons Technologies" width="294" height="56" />
+          <img src={asset('/logo.svg')} alt="Aceneurons Technologies" width="292" height="64" />
         </Link>
         <button
           type="button"
