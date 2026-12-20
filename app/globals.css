@@ -166,6 +166,17 @@ section[id] { scroll-margin-top: 96px; }
 .hero-visual { position: relative; margin: 40px 0 0; }
 .hero-anim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .hero-anim { display: none; } }
+/* Home hero: four practices graphic */
+.hero-practices { margin-top: 48px; }
+.hp-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hp-mobile { display: none; max-width: 420px; margin: 0 auto; }
+@media (max-width: 760px) { .hp-desktop { display: none; } .hp-mobile { display: block; } }
+.hp-svg a { cursor: pointer; }
+.hp-svg a:hover .hp-card > rect:first-child, .hp-svg a:focus-visible .hp-card > rect:first-child { stroke: var(--jade); stroke-width: 2.5; }
+.hp-svg a:focus-visible { outline: none; }
+.hp-dash { animation: hpDash 1.2s linear infinite; }
+@keyframes hpDash { to { stroke-dashoffset: -36; } }
+@media (prefers-reduced-motion: reduce) { .hp-move, .hp-ring { display: none; } .hp-dash { animation: none; } }
 .hero-visual img { display: block; width: 100%; height: auto; }
 .hero-art { flex: 1 1 400px; min-width: 0; max-width: 540px; }
 

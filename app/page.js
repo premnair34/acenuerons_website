@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import PracticeList from '@/components/PracticeList';
-import HeroPipeline from '@/components/HeroPipeline';
+import HeroPractices from '@/components/HeroPractices';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
@@ -38,7 +38,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <HeroPipeline />
+          <HeroPractices />
         </div>
       </section>
 
