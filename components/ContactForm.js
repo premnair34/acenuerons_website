@@ -4,10 +4,13 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { site, areasOfInterest, talentRoles } from '@/lib/site';
 
-// The site is a static export (GitHub Pages), so the form posts to a form service.
-// Set NEXT_PUBLIC_FORM_ENDPOINT to your Formspree form URL, e.g. https://formspree.io/f/abcdwxyz
-// Without it, the form opens the visitor's email app with the message filled in.
-const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
+// The site is a static export (GitHub Pages), so the form posts to a form service that emails
+// each submission to the inbox the service is set up for:
+//   - Web3Forms (default): set NEXT_PUBLIC_WEB3FORMS_KEY to the access key from web3forms.com
+//   - or Formspree: set NEXT_PUBLIC_FORM_ENDPOINT to the form URL, e.g. https://formspree.io/f/abcdwxyz
+// With neither, the form opens the visitor's email app with the message filled in.
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '';
+const ENDPOINT = WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : process.env.NEXT_PUBLIC_FORM_ENDPOINT || '';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // variant: 'contact' (Talk to Our Experts) or 'talent' (Careers talent network)
@@ -45,6 +48,15 @@ export default function ContactForm({ variant = 'contact' }) {
         ? `Talent network: ${data.area || 'General'} - ${data.name}`
         : `Talk to Our Experts: ${data.area || 'General'} - ${data.name}`,
     };
+    const body = WEB3FORMS_KEY
+      ? {
+          access_key: WEB3FORMS_KEY,
+          subject: payload._subject,
+          from_name: 'Aceneurons website',
+          replyto: payload.email,
+          ...Object.fromEntries(Object.entries(payload).filter(([k]) => k !== '_subject')),
+        }
+      : { ...payload, _replyto: payload.email };
 
     if (!ENDPOINT) {
       const body = Object.entries(payload)
@@ -61,9 +73,10 @@ export default function ContactForm({ variant = 'contact' }) {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(body),
       });
-      if (!res.ok) throw new Error('send failed');
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || result.success === false) throw new Error('send failed');
       form.reset();
       setStatus({
         state: 'ok',
