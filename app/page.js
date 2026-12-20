@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import PracticeList from '@/components/PracticeList';
+import HeroPipeline from '@/components/HeroPipeline';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 import {
-  asset, cta, whoWeAre, principles, solutions, industries, engagementModels, talentRoles, howWeWork, ecosystem, insights, caseStudy,
+  cta, whoWeAre, principles, solutions, industries, engagementModels, talentRoles, howWeWork, ecosystem, insights, caseStudy,
 } from '@/lib/site';
 
 export const metadata = pageMetadata('home');
@@ -37,17 +38,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-          <figure className="hero-visual hero-art-in">
-            <img
-              src={asset('/hero-pipeline-1774.webp')}
-              srcSet={`${asset('/hero-pipeline-900.webp')} 900w, ${asset('/hero-pipeline-1774.webp')} 1774w`}
-              sizes="(max-width: 1440px) 100vw, 1360px"
-              width="1774"
-              height="665"
-              alt="Data flows from sources through integration into an intelligence core and on to actions: alerts, dashboards, automated workflows and decisions"
-              fetchPriority="high"
-            />
-          </figure>
+          <HeroPipeline />
         </div>
       </section>
 
