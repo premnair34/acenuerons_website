@@ -476,3 +476,11 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 .btn-duo .btn { justify-content: center; text-align: center; width: 100%; }
 @media (max-width: 560px) { .btn-duo { grid-template-columns: minmax(0, 1fr); max-width: 440px; } }
 .why-join .card h3 { margin: 0; font-size: 19px; line-height: 1.35; }
+
+/* CV upload field */
+.field input[type='file'] { padding: 10px 12px; background: var(--white); cursor: pointer; }
+.field input[type='file']::file-selector-button {
+  margin-right: 14px; padding: 8px 14px; border: 1.5px solid var(--ink); border-radius: 6px;
+  background: var(--white); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.field input[type='file']::file-selector-button:hover { background: var(--ink); color: var(--white); }

@@ -1,5 +1,5 @@
 import PageHero from '@/components/PageHero';
-import ContactForm from '@/components/ContactForm';
+import CareersForm from '@/components/CareersForm';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
@@ -128,12 +128,12 @@ export default function CareersPage() {
             <p className="eyebrow">Talent network</p>
             <h2 className="h2">Send Your Profile</h2>
             <p className="lead">
-              Tell us about your skills and experience. You can also email your CV to{' '}
+              Tell us about your skills and experience and upload your CV. You can also email it to{' '}
               <a href={site.careersEmailHref}>{site.careersEmail}</a> with your name in the subject.
             </p>
           </Reveal>
           <Reveal variant="blur" style={{ flex: '2 1 520px' }}>
-            <ContactForm variant="talent" />
+            <CareersForm />
           </Reveal>
         </div>
       </section>
