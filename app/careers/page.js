@@ -129,7 +129,7 @@ export default function CareersPage() {
             <h2 className="h2">Send Your Profile</h2>
             <p className="lead">
               Tell us about your skills and experience. You can also email your CV to{' '}
-              <a href={site.emailHref}>{site.email}</a> with your name in the subject.
+              <a href={site.careersEmailHref}>{site.careersEmail}</a> with your name in the subject.
             </p>
           </Reveal>
           <Reveal variant="blur" style={{ flex: '2 1 520px' }}>

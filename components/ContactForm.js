@@ -63,7 +63,7 @@ export default function ContactForm({ variant = 'contact' }) {
         .filter(([k, v]) => k !== '_subject' && v)
         .map(([k, v]) => `${k}: ${v}`)
         .join('\n');
-      window.location.href = `${site.emailHref}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = `${talent ? site.careersEmailHref : site.emailHref}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`;
       setStatus({ state: 'ok', message: 'Your email app should open with your message. Please press send there.' });
       return;
     }
@@ -85,7 +85,7 @@ export default function ContactForm({ variant = 'contact' }) {
           : `Thank you. An ACENEURONS engineer will respond within ${site.responseTime}.`,
       });
     } catch {
-      setStatus({ state: 'err', message: `We could not send your message. Please call ${site.phoneDisplay} or email ${site.email}.` });
+      setStatus({ state: 'err', message: talent ? `We could not send your profile. Please email it to ${site.careersEmail}.` : `We could not send your message. Please call ${site.phoneDisplay} or email ${site.email}.` });
     }
   }
 
