@@ -1,11 +1,10 @@
 import Link from 'next/link';
-import HeroDiagram from '@/components/HeroDiagram';
 import PracticeList from '@/components/PracticeList';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 import {
-  cta, whoWeAre, principles, solutions, industries, engagementModels, talentRoles, howWeWork, ecosystem, insights, caseStudy,
+  asset, cta, whoWeAre, principles, solutions, industries, engagementModels, talentRoles, howWeWork, ecosystem, insights, caseStudy,
 } from '@/lib/site';
 
 export const metadata = pageMetadata('home');
@@ -17,26 +16,38 @@ export default function HomePage() {
 
       {/* 2.1 Hero: headline lines rise in on load, diagram zooms in */}
       <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-copy">
-            <p className="eyebrow eyebrow-bar hero-fade">Advanced Cognitive Excellence</p>
-            <h1 className="h1">
-              <span className="hero-line">Intelligence.</span>
-              <span className="hero-line">Engineering.</span>
-              <span className="hero-line accent">Security. Delivery.</span>
-            </h1>
-            <p className="lead hero-fade">
-              ACENEURONS helps organizations turn data into intelligence, modernize technology platforms, strengthen
-              digital security and access specialized engineering talent to build and deliver with confidence.
-            </p>
-            <div className="btn-row hero-fade-2">
-              <Link href={cta.href} className="btn btn-primary">{cta.label}</Link>
-              <Link href="/capabilities" className="btn btn-outline">Explore Our Capabilities</Link>
+        <div className="container">
+          <div className="hero-top">
+            <div className="hero-copy">
+              <p className="eyebrow eyebrow-bar hero-fade">Advanced Cognitive Excellence</p>
+              <h1 className="h1">
+                <span className="hero-line">Intelligence.</span>
+                <span className="hero-line">Engineering.</span>
+                <span className="hero-line accent">Security. Delivery.</span>
+              </h1>
+            </div>
+            <div className="hero-side">
+              <p className="lead hero-fade">
+                ACENEURONS helps organizations turn data into intelligence, modernize technology platforms, strengthen
+                digital security and access specialized engineering talent to build and deliver with confidence.
+              </p>
+              <div className="btn-row hero-fade-2">
+                <Link href={cta.href} className="btn btn-primary">{cta.label}</Link>
+                <Link href="/capabilities" className="btn btn-outline">Explore Our Capabilities</Link>
+              </div>
             </div>
           </div>
-          <div className="hero-art hero-art-in">
-            <HeroDiagram />
-          </div>
+          <figure className="hero-visual hero-art-in">
+            <img
+              src={asset('/hero-pipeline-1774.webp')}
+              srcSet={`${asset('/hero-pipeline-900.webp')} 900w, ${asset('/hero-pipeline-1774.webp')} 1774w`}
+              sizes="(max-width: 1440px) 100vw, 1360px"
+              width="1774"
+              height="665"
+              alt="Data flows from sources through integration into an intelligence core and on to actions: alerts, dashboards, automated workflows and decisions"
+              fetchPriority="high"
+            />
+          </figure>
         </div>
       </section>
 
