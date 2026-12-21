@@ -8,7 +8,7 @@ const PATHS = {
   data: '<rect x="3.5" y="2.8" width="3" height="3" rx=".5"/><circle cx="12" cy="4.3" r="1.6"/><path d="M18.6 2.6l1.8 1.8-1.8 1.8-1.8-1.8z"/><path d="M3 8.5h18l-6.5 7v5l-5-2.4v-2.6z"/>',
   ai: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
-  ops: '<path d="M18 8a6 6 0 1 0-1.8 4.3"/><path d="M18 3v5h-5"/><path d="M4 20l4-5 3 3 5-6"/>',
+  ops: '<path d="M12 12c-2-2.7-3.7-4-5.5-4a4 4 0 0 0 0 8c1.8 0 3.5-1.3 5.5-4zm0 0c2 2.7 3.7 4 5.5 4a4 4 0 0 0 0-8c-1.8 0-3.5 1.3-5.5 4z"/><path d="M2 20h5l1.5-2 2 3 1.5-1h10" opacity=".7"/>',
 };
 
 export default function PrincipleIcon({ name, size = 22 }) {
