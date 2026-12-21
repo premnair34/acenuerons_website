@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/PageHero';
+import PracticeHeroArt, { hasPracticeArt } from '@/components/PracticeHeroArt';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
@@ -40,7 +41,12 @@ export default async function PracticePage({ params }) {
   return (
     <>
       <JsonLd data={schema} />
-      <PageHero eyebrow={p.title} title={p.headline} lead={p.intro} />
+      <PageHero
+        eyebrow={p.title}
+        title={p.headline}
+        lead={p.intro}
+        art={hasPracticeArt(p.slug) ? <PracticeHeroArt slug={p.slug} /> : null}
+      />
 
       <section className="section">
         <div className="container">

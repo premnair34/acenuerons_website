@@ -556,3 +556,10 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 @media (max-width: 900px) { .eco-row { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
 .eco-heading { max-width: 1100px; }
 @media (min-width: 900px) { .ind-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Inner page hero with its own artwork (e.g. practice pages) */
+.page-hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 56px; align-items: center; }
+.page-hero-with-art .h1 { font-size: clamp(38px, 4.2vw, 60px); }
+.practice-hero-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+@media (prefers-reduced-motion: no-preference) { .page-hero-figure { animation: heroIn 1.2s ease 0.3s both; } }
+@media (max-width: 900px) { .page-hero-split { grid-template-columns: minmax(0, 1fr); gap: 32px; } .page-hero-figure { max-width: 480px; } }
