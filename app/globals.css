@@ -563,3 +563,10 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 .practice-hero-art svg { display: block; width: 100%; height: auto; overflow: visible; }
 @media (prefers-reduced-motion: no-preference) { .page-hero-figure { animation: heroIn 1.2s ease 0.3s both; } }
 @media (max-width: 900px) { .page-hero-split { grid-template-columns: minmax(0, 1fr); gap: 32px; } .page-hero-figure { max-width: 480px; } }
+
+/* Dot-field artwork (default inner-page header image) */
+.wave-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.wf-dot { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) { .wf-dot { animation: wfWave 2.6s ease-in-out infinite; } }
+@keyframes wfWave { 50% { transform: scale(1.9); opacity: 0.35; } }
+@media (max-width: 900px) { .wave-art { max-width: 340px; } }
