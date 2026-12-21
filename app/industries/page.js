@@ -21,7 +21,7 @@ export default function IndustriesPage() {
         <div className="container">
           <Reveal variant="clip">
             <p className="eyebrow">By industry</p>
-            <h2 className="h2" style={{ marginBottom: 40 }}>Typical focus areas</h2>
+            <h2 className="h2" style={{ marginBottom: 40 }}>Focus areas</h2>
           </Reveal>
           <Reveal variant="flip" stagger className="grid-auto-lg ind-grid">
             {industries.map((ind, i) => (
