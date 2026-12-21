@@ -6,7 +6,7 @@ import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 import {
-  cta, whoWeAre, principles, solutions, industries, engagementModels, talentRoles, howWeWork, ecosystem, insights, caseStudy,
+  cta, whoWeAre, principles, solutions, industries, engagementModels, talentRoles, howWeWork, ecosystem, ecosystemIntro, insights, caseStudy,
 } from '@/lib/site';
 
 export const metadata = pageMetadata('home');
@@ -171,21 +171,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2.8 Technology ecosystem (text until partner logos are approved) */}
-      <section className="section-sm bg-mist">
+      {/* 2.8 Technology ecosystem: rows of product chips, no logos until partnerships are confirmed */}
+      <section className="section bg-mist">
         <div className="container">
-          <Reveal>
+          <Reveal variant="clip">
             <p className="eyebrow">Technology ecosystem</p>
-            <h2 className="h2 h2-sm" style={{ marginBottom: 36 }}>Platforms we engineer on.</h2>
+            <h2 className="h2 eco-heading">{ecosystemIntro.heading}</h2>
+            <p className="eco-sub">{ecosystemIntro.sub}</p>
           </Reveal>
-          <Reveal stagger className="grid-auto eco" style={{ gap: 28 }}>
-            {ecosystem.map((e) => (
-              <div key={e.group}>
-                <p className="card-label">{e.group}</p>
-                <p>{e.items}</p>
-              </div>
+          <div className="eco-rows">
+            {ecosystem.map((g) => (
+              <Reveal key={g.group} variant="up" className="eco-row">
+                <div className="eco-group">
+                  <span className="eco-icon"><PrincipleIcon name={g.icon} /></span>
+                  <h3>{g.group}</h3>
+                </div>
+                <div>
+                  {g.sets.map((set) => (
+                    <div key={set.label} className="eco-set">
+                      <p className="eco-label">{set.label}</p>
+                      <ul className="eco-chips">
+                        {set.items.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 
