@@ -2,6 +2,7 @@ import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
+import SolutionArt from '@/components/SolutionArt';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 import { solutions, practices, cta } from '@/lib/site';
 
@@ -27,6 +28,7 @@ export default function SolutionsPage() {
             <Reveal variant="clip">
               <h2 className="h2">{s.title}</h2>
               <p className="lead">{s.line}</p>
+              <SolutionArt id={s.id} title={s.title} />
             </Reveal>
             <Reveal variant="flip" stagger className="kv card tilt" style={{ padding: 28 }}>
               <p><strong>The situation</strong>{s.situation}</p>

@@ -530,3 +530,14 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
   .who-body { order: 4; margin-bottom: 32px; }
   .who-principles { order: 5; }
 }
+
+/* Solutions page illustrations */
+.sol-art { margin: 32px 0 0; max-width: 560px; }
+.sol-art svg { display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 24px 48px -32px rgba(20, 39, 56, 0.35); }
+.sa-dash { animation: hpDash 1.2s linear infinite; }
+.sa-spin { animation: saSpin 6s linear infinite; }
+@keyframes saSpin { to { transform: rotate(360deg); } }
+.sa-node, .sa-bar { transform-box: fill-box; transform-origin: center; animation: saPulse 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.2s); }
+@keyframes saPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+@media (prefers-reduced-motion: reduce) { .sa-dash, .sa-spin, .sa-node, .sa-bar { animation: none; } }
+@media (max-width: 900px) { .sol-art { margin-bottom: 8px; } }
