@@ -175,7 +175,6 @@ export default function HomePage() {
       <section className="section bg-mist">
         <div className="container">
           <Reveal variant="clip">
-            <p className="eyebrow">Technology ecosystem</p>
             <h2 className="h2 eco-heading">{ecosystemIntro.heading}</h2>
             <p className="eco-sub">{ecosystemIntro.sub}</p>
           </Reveal>
