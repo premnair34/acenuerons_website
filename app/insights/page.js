@@ -22,7 +22,6 @@ export default function InsightsPage() {
               <article key={a.title} className="card tilt">
                 <p className="card-label">{a.tag}</p>
                 <h2 style={{ margin: '0 0 12px', fontSize: 20, lineHeight: 1.35, fontWeight: 700 }}>{a.title}</h2>
-                <p>Coming soon.</p>
               </article>
             ))}
           </Reveal>
