@@ -19,11 +19,14 @@ export default function IndustriesPage() {
       />
       <section className="section">
         <div className="container">
-          <Reveal variant="flip" stagger className="grid-auto-lg">
+          <Reveal variant="clip">
+            <p className="eyebrow">By industry</p>
+            <h2 className="h2" style={{ marginBottom: 40 }}>Typical focus areas</h2>
+          </Reveal>
+          <Reveal variant="flip" stagger className="grid-auto-lg ind-grid">
             {industries.map((ind, i) => (
-              <article key={ind.id} id={ind.id} className="card card-top tilt" style={{ borderTopColor: ['#142738', '#0b7b57', '#1dbe86', '#0b7b57', '#142738'][i % 5], scrollMarginTop: 120 }}>
-                <p className="card-label">Typical focus areas</p>
-                <h2 style={{ margin: '0 0 12px', fontSize: 24, fontWeight: 800 }}>{ind.name}</h2>
+              <article key={ind.id} id={ind.id} className="card card-top tilt" style={{ borderTopColor: ['#142738', '#0b7b57', '#1dbe86'][i % 3], scrollMarginTop: 120 }}>
+                <h3 style={{ margin: '0 0 12px', fontSize: 24, fontWeight: 800 }}>{ind.name}</h3>
                 <p>{ind.focus}</p>
               </article>
             ))}
