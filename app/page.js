@@ -42,20 +42,32 @@ export default function HomePage() {
 
       {/* 2.2 Who we are */}
       <section id="who-we-are" className="section bg-mist">
-        <div className="container split">
-          <Reveal variant="left">
+        <div className="container">
+          <Reveal variant="clip">
             <p className="eyebrow">Who we are</p>
-            <h2 className="h2">A technology engineering and consulting company.</h2>
-            <p className="lead">{whoWeAre}</p>
-            <Link href="/about" className="btn btn-outline mt-36">About Us</Link>
+            <h2 className="h2 who-heading">{whoWeAre.heading}</h2>
           </Reveal>
-          <Reveal variant="right" stagger className="grid-2" style={{ paddingTop: 34 }}>
+          <Reveal variant="up">
+            <p className="lead who-text">{whoWeAre.intro}</p>
+          </Reveal>
+          <Reveal variant="zoom">
+            <blockquote className="who-highlight">
+              <p>{whoWeAre.highlight}</p>
+            </blockquote>
+          </Reveal>
+          <Reveal variant="up">
+            <p className="lead who-text">{whoWeAre.body}</p>
+          </Reveal>
+          <Reveal variant="up" stagger className="who-principles">
             {principles.map((p) => (
               <div key={p.title} className="principle">
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
               </div>
             ))}
+          </Reveal>
+          <Reveal variant="fade">
+            <Link href="/about" className="btn btn-outline mt-36">About Us</Link>
           </Reveal>
         </div>
       </section>

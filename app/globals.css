@@ -502,3 +502,20 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
   background: var(--white); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
 }
 .field input[type='file']::file-selector-button:hover { background: var(--ink); color: var(--white); }
+
+/* Home > Who we are */
+.who-heading { max-width: 900px; }
+.who-text { max-width: 880px; margin-top: 24px; }
+.who-highlight {
+  position: relative; margin: 40px 0; padding: 36px 140px 36px 52px; max-width: 1040px;
+  background: var(--ink); color: var(--white); border-radius: 18px; overflow: hidden;
+}
+.who-highlight::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--jade); }
+.who-highlight::after {
+  content: '\201C'; position: absolute; right: 28px; top: -18px; font-size: 160px; line-height: 1;
+  font-weight: 800; color: var(--jade); opacity: 0.25;
+}
+.who-highlight p { position: relative; margin: 0; font-size: clamp(21px, 2.2vw, 30px); line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
+.who-principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
+@media (max-width: 1024px) { .who-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .who-principles { grid-template-columns: minmax(0, 1fr); } .who-highlight { padding: 28px 24px 28px 32px; } .who-highlight::after { display: none; } }
