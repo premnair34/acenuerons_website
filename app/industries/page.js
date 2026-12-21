@@ -15,7 +15,7 @@ export default function IndustriesPage() {
       <PageHero
         eyebrow="Industries"
         title="Industry expertise, engineered for your context."
-        lead="We bring experience across BFSI, Retail, Telecom, Healthcare, Airlines and more, so we start from your operating reality, regulations and data, not from a template."
+        lead="We bring experience across BFSI, Retail, Telecom, Healthcare, Airlines, Energy & Utilities and more, so we start from your operating reality, regulations and data, not from a template."
       />
       <section className="section">
         <div className="container">

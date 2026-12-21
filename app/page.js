@@ -107,11 +107,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2.5 Industries */}
+      {/* 2.5 Domains (industries) */}
       <section className="section-sm">
         <div className="container split" style={{ alignItems: 'center' }}>
           <Reveal variant="left">
-            <p className="eyebrow">Industries</p>
+            <p className="eyebrow">Domains</p>
             <h2 className="h2 h2-sm">Where we bring proven depth.</h2>
           </Reveal>
           <Reveal variant="zoom" stagger className="chips">
