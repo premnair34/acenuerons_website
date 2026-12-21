@@ -503,19 +503,30 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 }
 .field input[type='file']::file-selector-button:hover { background: var(--ink); color: var(--white); }
 
-/* Home > Who we are */
-.who-heading { max-width: 900px; }
-.who-text { max-width: 880px; margin-top: 24px; }
-.who-highlight {
-  position: relative; margin: 40px 0; padding: 36px 140px 36px 52px; max-width: 1040px;
-  background: var(--ink); color: var(--white); border-radius: 18px; overflow: hidden;
+/* Home > Who we are (editorial) */
+.who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 72px; align-items: start; }
+.who-head .h2 { max-width: 620px; }
+.who-intro { padding-top: 34px; }
+.who .lead { margin: 0; }
+.who-quote {
+  grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: start;
+  margin: 56px 0; padding: 40px 0; border-top: 1px solid #d5dde5; border-bottom: 1px solid #d5dde5;
 }
-.who-highlight::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--jade); }
-.who-highlight::after {
-  content: '\201C'; position: absolute; right: 28px; top: -18px; font-size: 160px; line-height: 1;
-  font-weight: 800; color: var(--jade); opacity: 0.25;
+.who-quote-mark { font-size: 120px; line-height: 0.82; height: 64px; font-weight: 800; color: var(--jade); }
+.who-quote blockquote { margin: 0; }
+.who-quote p { margin: 0; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.35; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+.who-quote em { font-style: normal; color: var(--emerald); }
+.who-principles { display: flex; flex-direction: column; gap: 12px; }
+.who-principle { display: flex; align-items: center; gap: 14px; background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 14px 20px 14px 14px; }
+.who-principle-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--mist); color: var(--emerald); display: flex; align-items: center; justify-content: center; }
+.who-principle h3 { margin: 0 0 2px; font-size: 16px; color: var(--ink); }
+.who-principle p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--slate); }
+.who-body .btn { margin-top: 28px; }
+@media (max-width: 900px) {
+  .who { grid-template-columns: minmax(0, 1fr); }
+  .who-intro { padding-top: 20px; }
+  .who-quote { margin: 40px 0; padding: 32px 0; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .who-quote-mark { font-size: 90px; height: 44px; }
+  .who-body { order: 4; margin-bottom: 32px; }
+  .who-principles { order: 5; }
 }
-.who-highlight p { position: relative; margin: 0; font-size: clamp(21px, 2.2vw, 30px); line-height: 1.4; font-weight: 700; letter-spacing: -0.01em; }
-.who-principles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
-@media (max-width: 1024px) { .who-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .who-principles { grid-template-columns: minmax(0, 1fr); } .who-highlight { padding: 28px 24px 28px 32px; } .who-highlight::after { display: none; } }

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import PracticeList from '@/components/PracticeList';
 import HeroPractices from '@/components/HeroPractices';
+import PrincipleIcon from '@/components/PrincipleIcon';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
@@ -40,34 +41,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2.2 Who we are */}
+      {/* 2.2 Who we are (editorial layout) */}
       <section id="who-we-are" className="section bg-mist">
-        <div className="container">
-          <Reveal variant="clip">
+        <div className="container who">
+          <Reveal variant="clip" className="who-head">
             <p className="eyebrow">Who we are</p>
-            <h2 className="h2 who-heading">{whoWeAre.heading}</h2>
+            <h2 className="h2">{whoWeAre.heading}</h2>
           </Reveal>
-          <Reveal variant="up">
-            <p className="lead who-text">{whoWeAre.intro}</p>
+          <Reveal variant="right" className="who-intro">
+            <p className="lead">{whoWeAre.intro}</p>
           </Reveal>
-          <Reveal variant="zoom">
-            <blockquote className="who-highlight">
-              <p>{whoWeAre.highlight}</p>
+          <Reveal variant="fade" className="who-quote">
+            <span className="who-quote-mark" aria-hidden="true">&ldquo;</span>
+            <blockquote>
+              <p>
+                {whoWeAre.highlight.split('. ')[0]}.{' '}
+                <em>{whoWeAre.highlight.split('. ').slice(1).join('. ')}</em>
+              </p>
             </blockquote>
-          </Reveal>
-          <Reveal variant="up">
-            <p className="lead who-text">{whoWeAre.body}</p>
           </Reveal>
           <Reveal variant="up" stagger className="who-principles">
             {principles.map((p) => (
-              <div key={p.title} className="principle">
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
+              <div key={p.title} className="who-principle">
+                <span className="who-principle-icon"><PrincipleIcon name={p.icon} /></span>
+                <div>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </div>
               </div>
             ))}
           </Reveal>
-          <Reveal variant="fade">
-            <Link href="/about" className="btn btn-outline mt-36">About Us</Link>
+          <Reveal variant="left" className="who-body">
+            <p className="lead">{whoWeAre.body}</p>
+            <Link href="/about" className="btn btn-outline">About Us</Link>
           </Reveal>
         </div>
       </section>
