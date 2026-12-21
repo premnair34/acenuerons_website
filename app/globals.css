@@ -166,11 +166,18 @@ section[id] { scroll-margin-top: 96px; }
 .hero-visual { position: relative; margin: 40px 0 0; }
 .hero-anim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .hero-anim { display: none; } }
-/* Home hero: four practices graphic */
-.hero-practices { margin-top: 48px; }
+/* Home hero: text left, four practices graphic right */
+.hero-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 56px; align-items: center; }
+.hero-split .hero-copy .lead { margin-top: 24px; max-width: 600px; }
+.hero-split .hero-copy .btn-row { margin-top: 32px; }
+.hero-split .h1 { font-size: clamp(40px, 4.4vw, 64px); }
+.hero-split .hero-art { max-width: none; flex: none; }
+.hero-practices { margin: 0; }
+@media (max-width: 1024px) { .hero-split { grid-template-columns: minmax(0, 1fr); gap: 40px; } .hero-split .hero-art { max-width: 640px; margin: 0 auto; width: 100%; } }
+html, body { overflow-x: clip; }
 .hp-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .hp-mobile { display: none; max-width: 420px; margin: 0 auto; }
-@media (max-width: 760px) { .hp-desktop { display: none; } .hp-mobile { display: block; } }
+@media (max-width: 640px) { .hp-desktop { display: none; } .hp-mobile { display: block; } }
 .hp-svg a { cursor: pointer; }
 .hp-svg a:hover .hp-card > rect:first-child, .hp-svg a:focus-visible .hp-card > rect:first-child { stroke: var(--jade); stroke-width: 2.5; }
 .hp-svg a:focus-visible { outline: none; }
