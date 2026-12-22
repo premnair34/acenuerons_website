@@ -653,3 +653,21 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 .chip-icon svg { color: #0b7b57; }
 .addr-label { display: inline-flex; align-items: center; gap: 8px; }
 .addr-label svg { color: #0b7b57; }
+
+/* Careers (option B): why-join cards, navy attributes band, roles list */
+.cr-why { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.cr-why .card h3 { font-size: 19px; }
+.cr-band { background: linear-gradient(135deg, #142738, #0f3b3a); color: #fff; }
+.cr-band .h2 { color: #fff; }
+.cr-band .eyebrow { color: #4fe0aa; }
+.cr-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.cr-tags span { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); font-weight: 600; color: #fff; }
+.cr-tags span svg { color: #4fe0aa; }
+.cr-note { display: flex; gap: 14px; align-items: flex-start; margin-top: 28px; padding: 18px 20px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; }
+.cr-note p { margin: 0; color: #475569; line-height: 1.6; }
+.cr-note strong { color: #142738; }
+.ind-icon.cr-note-icon, .ind-icon.cr-role-icon { width: 40px; height: 40px; border-radius: 12px; margin: 0; flex: none; }
+.cr-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: start; }
+.cr-role { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; font-weight: 700; color: #142738; }
+@media (max-width: 1100px) { .cr-why { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .cr-why, .cr-roles { grid-template-columns: minmax(0, 1fr); } }

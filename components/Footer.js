@@ -1,21 +1,11 @@
 import Link from 'next/link';
-import { footerNav, legalNav, site, cta } from '@/lib/site';
-import Reveal from './Reveal';
+import { footerNav, legalNav, site } from '@/lib/site';
+import FooterCta from './FooterCta';
 
 export default function Footer() {
   return (
     <footer>
-      <section className="cta-band" aria-labelledby="cta-heading">
-        <div className="container cta-inner">
-          <Reveal variant="clip" style={{ flex: '1 1 520px', minWidth: 0 }}>
-            <h2 id="cta-heading">Let&apos;s solve your next technology challenge.</h2>
-            <p>Talk to engineers who understand the problem.</p>
-          </Reveal>
-          <Reveal variant="zoom" delay={300}>
-            <Link href={cta.href} className="btn btn-gold">{cta.label}</Link>
-          </Reveal>
-        </div>
-      </section>
+      <FooterCta />
       <div className="site-footer">
         <div className="container footer-inner">
           <nav className="footer-nav" aria-label="Footer">

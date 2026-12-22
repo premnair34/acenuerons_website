@@ -34,16 +34,25 @@ const whyJoin = [
   { title: 'Grow with the Company', desc: 'As ACENEURONS grows, your role, scope and impact grow with it.', icon: 'trend' },
   { title: 'Build Globally', desc: 'Work with clients and teams across industries and geographies.', icon: 'globe' },
 ];
-const practiceAreas = ['Data & AI', 'Cloud Engineering', 'Cybersecurity', 'Engineering Talent'];
 const attributes = [
-  'Curious',
-  'Technically strong',
-  'Collaborative',
-  'Accountable',
-  'Adaptable',
-  'Customer-focused',
-  'Passionate about engineering',
+  { label: 'Curious', icon: 'search' },
+  { label: 'Technically strong', icon: 'gear' },
+  { label: 'Collaborative', icon: 'people' },
+  { label: 'Accountable', icon: 'target' },
+  { label: 'Adaptable', icon: 'refresh' },
+  { label: 'Customer-focused', icon: 'user' },
+  { label: 'Passionate about engineering', icon: 'bulb' },
 ];
+const roleIcons = {
+  'Data Engineers': 'server',
+  'AI/ML Engineers': 'chip',
+  'Cloud Engineers': 'cloud',
+  'DevOps and SRE Engineers': 'refresh',
+  'Security Engineers': 'shield',
+  'QA and Automation Engineers': 'check',
+  'Software Engineers': 'code',
+  'Technology Architects': 'process',
+};
 
 export default function CareersPage() {
   return (
@@ -54,56 +63,36 @@ export default function CareersPage() {
         title="Build What Comes Next."
         lead="ACENEURONS is building an engineering culture where people can work across technologies, industries and challenging business problems."
       >
-        <div className="btn-duo">
-          <a href="#open-positions" className="btn btn-primary">View Open Positions</a>
-          <a href="#talent-network" className="btn btn-outline">Send Your Profile</a>
-        </div>
+        <a href="#talent-network" className="btn btn-primary mt-24">Send Your Profile</a>
       </PageHero>
 
       <section className="section">
         <div className="container">
-          <div className="wj">
-            <Reveal variant="left" className="wj-side">
-              <p className="eyebrow">Why join us</p>
-              <h2 className="h2">Why Join ACENEURONS?</h2>
-              <p className="lead">Join a team of engineers who take ownership of the problems they solve and keep learning as the technology moves.</p>
-              <div className="btn-duo mt-24">
-                <a href="#talent-network" className="btn btn-primary">Send your CV</a>
-                <a href={site.careersEmailHref} className="btn btn-outline">{site.careersEmail}</a>
+          <Reveal variant="clip">
+            <p className="eyebrow">Why join us</p>
+            <h2 className="h2" style={{ marginBottom: 40 }}>Why Join ACENEURONS?</h2>
+          </Reveal>
+          <Reveal variant="up" stagger className="cr-why">
+            {whyJoin.map((w) => (
+              <div key={w.title} className="card">
+                <span className="ind-icon"><PrincipleIcon name={w.icon} size={26} /></span>
+                <h3>{w.title}</h3>
+                <p>{w.desc}</p>
               </div>
-              <div className="wj-panel">
-                <p className="wj-panel-label">What you will work on</p>
-                <div className="wj-tags">
-                  {practiceAreas.map((a) => (
-                    <span key={a}>{a}</span>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-            <Reveal variant="up" stagger as="ul" className="wj-list">
-              {whyJoin.map((w) => (
-                <li key={w.title}>
-                  <span className="wj-icon"><PrincipleIcon name={w.icon} size={22} /></span>
-                  <div>
-                    <h3>{w.title}</h3>
-                    <p>{w.desc}</p>
-                  </div>
-                </li>
-              ))}
-            </Reveal>
-          </div>
+            ))}
+          </Reveal>
         </div>
       </section>
 
-      <section className="section bg-mist">
+      <section className="section cr-band">
         <div className="container split" style={{ alignItems: 'center' }}>
           <Reveal variant="left">
             <p className="eyebrow">Who we look for</p>
             <h2 className="h2">Ideal Candidate Attributes</h2>
           </Reveal>
-          <Reveal variant="zoom" stagger className="chips">
+          <Reveal variant="zoom" stagger className="cr-tags">
             {attributes.map((a) => (
-              <span key={a} className="chip chip-lg">{a}</span>
+              <span key={a.label}><PrincipleIcon name={a.icon} size={18} />{a.label}</span>
             ))}
           </Reveal>
         </div>
@@ -112,15 +101,19 @@ export default function CareersPage() {
       <section id="open-positions" className="section">
         <div className="container split">
           <Reveal variant="blur">
-            <p className="eyebrow">Open positions</p>
-            <h2 className="h2 h2-sm">Current openings</h2>
+            <p className="eyebrow">Roles we hire for</p>
+            <h2 className="h2 h2-sm">Where you could fit in.</h2>
+            <p className="lead">We hire across our four practices.</p>
             {openings.length === 0 ? (
-              <p className="body">
-                No specific roles are listed right now. Send your profile and we will contact you when a role
-                matches your skills.
-              </p>
+              <div className="cr-note">
+                <span className="ind-icon cr-note-icon"><PrincipleIcon name="chat" size={20} /></span>
+                <p>
+                  <strong>No open roles are listed right now.</strong> Share your profile and we will contact you
+                  when a role matches your skills.
+                </p>
+              </div>
             ) : (
-              <div className="grid-auto-lg">
+              <div className="grid-auto-lg mt-24">
                 {openings.map((job) => (
                   <div key={job.title} className="card">
                     <p className="card-label">{job.location}</p>
@@ -131,13 +124,13 @@ export default function CareersPage() {
               </div>
             )}
           </Reveal>
-          <Reveal variant="right">
-            <p className="eyebrow">Roles we hire for</p>
-            <Reveal variant="zoom" stagger className="chips" delay={250}>
-              {talentRoles.map((r) => (
-                <span key={r} className="chip chip-lg">{r}</span>
-              ))}
-            </Reveal>
+          <Reveal variant="up" stagger className="cr-roles">
+            {talentRoles.map((r) => (
+              <div key={r} className="cr-role">
+                <span className="ind-icon cr-role-icon"><PrincipleIcon name={roleIcons[r] || 'code'} size={20} /></span>
+                {r}
+              </div>
+            ))}
           </Reveal>
         </div>
       </section>
