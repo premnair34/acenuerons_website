@@ -23,7 +23,7 @@ export default function CapabilitiesPage() {
       />
       <PageHero
         eyebrow="Capabilities"
-        title="Four practices, one engineering team."
+        title="One trusted partner. Engineering, end to end."
         lead="ACENEURONS helps organizations turn data into intelligence, modernize technology platforms, strengthen digital security and access specialized engineering talent to build and deliver with confidence."
       />
 
