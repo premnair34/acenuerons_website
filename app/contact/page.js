@@ -3,27 +3,14 @@ import ContactForm from '@/components/ContactForm';
 import Reveal from '@/components/Reveal';
 import { PhoneIcon } from '@/components/PhoneButton';
 import JsonLd from '@/components/JsonLd';
-import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
+import { pageMetadata, breadcrumbJsonLd, webPageJsonLd, orgRef } from '@/lib/seo';
 import { site } from '@/lib/site';
 
 export const metadata = pageMetadata('contact');
 
 const schema = [
   breadcrumbJsonLd('contact'),
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ContactPage',
-    name: 'Consult an Expert',
-    url: `${site.url}/contact/`,
-    mainEntity: {
-      '@type': 'Organization',
-      name: site.name,
-      url: site.url,
-      email: site.email,
-      address: { '@type': 'PostalAddress', ...site.addressParts },
-      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: site.phoneHref.replace('tel:', ''), email: site.email, availableLanguage: 'English' },
-    },
-  },
+  webPageJsonLd('contact', 'ContactPage', { mainEntity: orgRef() }),
 ];
 
 export default function ContactPage() {

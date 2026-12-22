@@ -4,8 +4,8 @@ import PageHero from '@/components/PageHero';
 import PracticeHeroArt, { hasPracticeArt } from '@/components/PracticeHeroArt';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
-import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
-import { practices, site, cta } from '@/lib/site';
+import { pageMetadata, breadcrumbJsonLd, orgRef } from '@/lib/seo';
+import { practices, cta, pageUrl } from '@/lib/site';
 
 // One detail page per practice: /capabilities/data-analytics-ai, etc.
 export const dynamicParams = false;
@@ -33,7 +33,8 @@ export default async function PracticePage({ params }) {
       name: p.title,
       serviceType: p.title,
       description: p.intro,
-      provider: { '@type': 'Organization', name: site.name, url: site.url },
+      url: pageUrl(`/capabilities/${p.slug}`),
+      provider: orgRef(),
       areaServed: ['United States', 'Middle East', 'India'],
     },
   ];

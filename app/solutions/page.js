@@ -3,8 +3,8 @@ import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import SolutionArt from '@/components/SolutionArt';
-import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
-import { solutions, practices, cta } from '@/lib/site';
+import { pageMetadata, breadcrumbJsonLd, serviceListJsonLd } from '@/lib/seo';
+import { solutions, practices, cta, pageUrl } from '@/lib/site';
 
 export const metadata = pageMetadata('solutions');
 
@@ -16,7 +16,15 @@ const practiceHref = (name) => {
 export default function SolutionsPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd('solutions')} />
+      <JsonLd
+        data={[
+          breadcrumbJsonLd('solutions'),
+          serviceListJsonLd(
+            'ACENEURONS solutions',
+            solutions.map((s) => ({ name: s.title, description: s.line, url: `${pageUrl('/solutions')}#${s.id}` })),
+          ),
+        ]}
+      />
       <PageHero
         eyebrow="Solutions"
         title="Start with the problem. We bring the right combination of practices."

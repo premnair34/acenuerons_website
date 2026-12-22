@@ -3,7 +3,7 @@ import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
 import PrincipleIcon from '@/components/PrincipleIcon';
 import JsonLd from '@/components/JsonLd';
-import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
+import { pageMetadata, breadcrumbJsonLd, webPageJsonLd, orgRef } from '@/lib/seo';
 import { principles, site, cta, trustPoints } from '@/lib/site';
 
 export const metadata = pageMetadata('about');
@@ -12,7 +12,7 @@ export const metadata = pageMetadata('about');
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd('about')} />
+      <JsonLd data={[breadcrumbJsonLd('about'), webPageJsonLd('about', 'AboutPage', { mainEntity: orgRef() })]} />
       <PageHero
         eyebrow="About"
         title="Engineers solving complex technology problems."

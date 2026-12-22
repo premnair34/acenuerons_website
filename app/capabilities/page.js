@@ -2,8 +2,8 @@ import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
-import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
-import { practices, howWeWork, cta } from '@/lib/site';
+import { pageMetadata, breadcrumbJsonLd, serviceListJsonLd } from '@/lib/seo';
+import { practices, howWeWork, cta, pageUrl } from '@/lib/site';
 
 export const metadata = pageMetadata('capabilities');
 
@@ -12,7 +12,15 @@ export const metadata = pageMetadata('capabilities');
 export default function CapabilitiesPage() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd('capabilities')} />
+      <JsonLd
+        data={[
+          breadcrumbJsonLd('capabilities'),
+          serviceListJsonLd(
+            'ACENEURONS capabilities',
+            practices.map((p) => ({ name: p.title, description: p.promise, url: pageUrl(`/capabilities/${p.slug}`) })),
+          ),
+        ]}
+      />
       <PageHero
         eyebrow="Capabilities"
         title="Four practices, one engineering team."
