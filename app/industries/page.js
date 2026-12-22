@@ -3,6 +3,7 @@ import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
+import PrincipleIcon from '@/components/PrincipleIcon';
 import { industries, cta } from '@/lib/site';
 
 export const metadata = pageMetadata('industries');
@@ -26,6 +27,7 @@ export default function IndustriesPage() {
           <Reveal variant="flip" stagger className="grid-auto-lg ind-grid">
             {industries.map((ind, i) => (
               <article key={ind.id} id={ind.id} className="card card-top tilt" style={{ borderTopColor: ['#142738', '#0b7b57', '#1dbe86'][i % 3], scrollMarginTop: 120 }}>
+                <span className="ind-icon"><PrincipleIcon name={ind.icon} size={28} /></span>
                 <h3 style={{ margin: '0 0 12px', fontSize: 24, fontWeight: 800 }}>{ind.name}</h3>
                 <p>{ind.focus}</p>
               </article>

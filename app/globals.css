@@ -620,3 +620,7 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 @media (max-width: 520px) { .sm-wrap { zoom: 0.7; } }
 @media (max-width: 440px) { .sm-wrap { zoom: 0.58; } }
 @media (max-width: 380px) { .sm-wrap { zoom: 0.52; } }
+
+/* Industries page: icon tile above each focus-area title */
+.ind-icon { width: 56px; height: 56px; border-radius: 16px; background: #e6f5ee; color: #0b7b57; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.ind-icon svg { stroke-width: 1.7; }
