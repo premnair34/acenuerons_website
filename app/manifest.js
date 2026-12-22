@@ -6,7 +6,7 @@ export const dynamic = 'force-static';
 export default function manifest() {
   return {
     name: site.name,
-    short_name: 'Aceneurons',
+    short_name: 'ACENEURONS',
     description: site.description,
     start_url: asset('/'),
     display: 'standalone',

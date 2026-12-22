@@ -71,7 +71,7 @@ export default function CareersForm() {
     <form className="form" method="POST" action={USE_API ? undefined : site.careersFormAction} encType="multipart/form-data" onSubmit={onSubmit}>
       {USE_API ? null : (
         <>
-          <input type="hidden" name="_subject" value="New careers profile from the Aceneurons website" />
+          <input type="hidden" name="_subject" value="New careers profile from the ACENEURONS website" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_next" value={`${site.url}/careers/?sent=1#talent-network`} />
         </>

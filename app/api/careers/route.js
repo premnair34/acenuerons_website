@@ -65,7 +65,7 @@ export async function POST(request) {
       replyTo: { name: f.name, address: f.email },
       attachments,
       html:
-        `<p style="font-family:Arial,sans-serif;font-size:15px;color:#142738">New careers profile from the Aceneurons website.</p>` +
+        `<p style="font-family:Arial,sans-serif;font-size:15px;color:#142738">New careers profile from the ACENEURONS website.</p>` +
         table([
           ['Name', f.name],
           ['Email', f.email],

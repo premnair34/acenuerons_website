@@ -34,7 +34,7 @@ export async function POST(request) {
       subject: `Consult an Expert: ${f.area || 'General'} - ${f.name}`,
       replyTo: { name: f.name, address: f.email },
       html:
-        `<p style="font-family:Arial,sans-serif;font-size:15px;color:#142738">New inquiry from the Aceneurons website.</p>` +
+        `<p style="font-family:Arial,sans-serif;font-size:15px;color:#142738">New inquiry from the ACENEURONS website.</p>` +
         table([
           ['Name', f.name],
           ['Email', f.email],

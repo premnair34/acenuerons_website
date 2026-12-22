@@ -51,8 +51,8 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link href="/" className="brand" aria-label="Aceneurons Technologies home" onClick={closeAll}>
-          <img src={asset('/logo.svg')} alt="Aceneurons Technologies" width="292" height="64" />
+        <Link href="/" className="brand" aria-label="ACENEURONS Technologies home" onClick={closeAll}>
+          <img src={asset('/logo.svg')} alt="ACENEURONS Technologies" width="292" height="64" />
         </Link>
         <button
           type="button"

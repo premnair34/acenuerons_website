@@ -60,7 +60,7 @@ export default function ContactForm({ variant = 'contact' }) {
       ? {
           access_key: WEB3FORMS_KEY,
           subject: payload._subject,
-          from_name: 'Aceneurons website',
+          from_name: 'ACENEURONS website',
           replyto: payload.email,
           ...Object.fromEntries(Object.entries(payload).filter(([k]) => k !== '_subject')),
         }
