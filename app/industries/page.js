@@ -34,8 +34,7 @@ export default function IndustriesPage() {
             ))}
           </Reveal>
           <Reveal variant="blur" className="mt-48">
-            <p className="body">And more. Case studies will be added here as clients approve them.</p>
-            <Link href={cta.href} className="btn btn-primary mt-24">Talk to an expert in your industry</Link>
+            <Link href={cta.href} className="btn btn-primary">Talk to an expert in your industry</Link>
           </Reveal>
         </div>
       </section>
