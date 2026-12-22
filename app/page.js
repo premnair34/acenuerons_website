@@ -238,11 +238,18 @@ export default function HomePage() {
             </div>
             <Link href="/insights" style={{ fontSize: 15, fontWeight: 700, padding: '12px 0' }}>View all insights →</Link>
           </Reveal>
-          <Reveal stagger className="grid-auto-lg">
-            {insights.map((a) => (
-              <Link key={a.title} href="/insights" className="card">
-                <p className="card-label">{a.tag}</p>
-                <h3 style={{ fontSize: 20, lineHeight: 1.35 }}>{a.title}</h3>
+          <Reveal stagger className="ins-covers">
+            {insights.map((a, i) => (
+              <Link key={a.title} href="/insights" className="ins-cover">
+                <div className={`ins-cover-top ins-cover-${i % 3}`}>
+                  <span><PrincipleIcon name={a.icon} size={34} /></span>
+                </div>
+                <div className="ins-cover-body">
+                  <p className="ins-cover-tag">{a.tag}</p>
+                  <h3>{a.title}</h3>
+                  <p className="ins-cover-sum">{a.summary}</p>
+                  <span className="ins-cover-more">Read more <span aria-hidden="true">→</span></span>
+                </div>
               </Link>
             ))}
           </Reveal>
