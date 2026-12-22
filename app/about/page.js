@@ -58,7 +58,7 @@ export default function AboutPage() {
       <section id="location" className="section">
         <div className="container split" style={{ alignItems: 'center' }}>
           <Reveal variant="left">
-            <p className="eyebrow">Location</p>
+            <p className="eyebrow">Where we operate</p>
             <h2 className="h2 h2-sm">Headquartered in Ahmedabad, India.</h2>
             <p className="lead">Serving clients across {site.regions}.</p>
             <p className="body" style={{ marginTop: 16 }}>
@@ -77,7 +77,7 @@ export default function AboutPage() {
       <section id="trust" className="section bg-mist">
         <div className="container">
           <Reveal variant="clip">
-            <p className="eyebrow">Trust</p>
+            <p className="eyebrow">Our approach</p>
             <h2 className="h2" style={{ marginBottom: 40 }}>Why clients trust us with their platforms.</h2>
           </Reveal>
           <Reveal variant="up" stagger className="grid-auto">
