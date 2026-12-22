@@ -1,6 +1,7 @@
 import PageHero from '@/components/PageHero';
 import CareersForm from '@/components/CareersForm';
 import Reveal from '@/components/Reveal';
+import PrincipleIcon from '@/components/PrincipleIcon';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 import { site, talentRoles } from '@/lib/site';
@@ -27,12 +28,13 @@ const schema = [
 
 // Content from the client's careers copy (20 Dec).
 const whyJoin = [
-  'Work on Meaningful Technology',
-  'Learn Continuously',
-  'Take Ownership',
-  'Grow with the Company',
-  'Build Globally',
+  { title: 'Work on Meaningful Technology', desc: 'Solve real problems in data, AI, cloud and security for organizations that rely on the result.', icon: 'chip' },
+  { title: 'Learn Continuously', desc: 'Pick up new technologies and sharpen your craft alongside experienced engineers.', icon: 'book' },
+  { title: 'Take Ownership', desc: 'Own outcomes end to end, from the first design decision to delivery.', icon: 'target' },
+  { title: 'Grow with the Company', desc: 'As ACENEURONS grows, your role, scope and impact grow with it.', icon: 'trend' },
+  { title: 'Build Globally', desc: 'Work with clients and teams across industries and geographies.', icon: 'globe' },
 ];
+const practiceAreas = ['Data & AI', 'Cloud Engineering', 'Cybersecurity', 'Engineering Talent'];
 const attributes = [
   'Curious',
   'Technically strong',
@@ -60,18 +62,36 @@ export default function CareersPage() {
 
       <section className="section">
         <div className="container">
-          <Reveal variant="clip">
-            <p className="eyebrow">Why join us</p>
-            <h2 className="h2" style={{ marginBottom: 40 }}>Why Join ACENEURONS?</h2>
-          </Reveal>
-          <Reveal variant="up" stagger className="grid-auto why-join">
-            {whyJoin.map((w, i) => (
-              <div key={w} className="card">
-                <p className="card-label">{String(i + 1).padStart(2, '0')}</p>
-                <h3>{w}</h3>
+          <div className="wj">
+            <Reveal variant="left" className="wj-side">
+              <p className="eyebrow">Why join us</p>
+              <h2 className="h2">Why Join ACENEURONS?</h2>
+              <p className="lead">Join a team of engineers who take ownership of the problems they solve and keep learning as the technology moves.</p>
+              <div className="btn-duo mt-24">
+                <a href="#talent-network" className="btn btn-primary">Send your CV</a>
+                <a href={site.careersEmailHref} className="btn btn-outline">{site.careersEmail}</a>
               </div>
-            ))}
-          </Reveal>
+              <div className="wj-panel">
+                <p className="wj-panel-label">What you will work on</p>
+                <div className="wj-tags">
+                  {practiceAreas.map((a) => (
+                    <span key={a}>{a}</span>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+            <Reveal variant="up" stagger as="ul" className="wj-list">
+              {whyJoin.map((w) => (
+                <li key={w.title}>
+                  <span className="wj-icon"><PrincipleIcon name={w.icon} size={22} /></span>
+                  <div>
+                    <h3>{w.title}</h3>
+                    <p>{w.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </Reveal>
+          </div>
         </div>
       </section>
 

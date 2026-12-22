@@ -631,3 +631,19 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 .card .insight-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .insight-points li { position: relative; padding-left: 26px; font-size: 15px; font-weight: 600; color: #142738; line-height: 1.5; }
 .insight-points li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #e6f5ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b7b57' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 10px no-repeat; }
+
+/* Careers: Why join (split layout, sticky intro on the left) */
+.wj { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 72px; align-items: start; }
+.wj-side { position: sticky; top: 120px; }
+.wj-side .lead { margin-top: 16px; }
+.wj-panel { margin-top: 36px; padding: 24px; border-radius: 18px; background: #f6f8f7; border: 1px solid #e2e8f0; background-image: radial-gradient(rgba(11, 123, 87, 0.14) 1.2px, transparent 1.2px); background-size: 18px 18px; }
+.wj-panel-label { margin: 0 0 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #0b7b57; }
+.wj-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.wj-tags span { background: #fff; border: 1px solid #e2e8f0; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; color: #142738; }
+.wj-list { list-style: none; margin: 0; padding: 0; }
+.wj-list li { display: flex; gap: 20px; padding: 24px 0; border-top: 1px solid #e2e8f0; }
+.wj-list li:last-child { border-bottom: 1px solid #e2e8f0; }
+.wj-icon { width: 48px; height: 48px; border-radius: 50%; background: #142738; color: #4fe0aa; display: flex; align-items: center; justify-content: center; flex: none; }
+.wj-list h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: #142738; }
+.wj-list p { margin: 0; color: #475569; line-height: 1.6; }
+@media (max-width: 900px) { .wj { grid-template-columns: minmax(0, 1fr); gap: 36px; } .wj-side { position: static; } }
