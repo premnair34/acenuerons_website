@@ -83,7 +83,7 @@ export default function HomePage() {
         <div className="container">
           <Reveal>
             <p className="eyebrow">Capabilities</p>
-            <h2 className="h2" style={{ marginBottom: 40 }}>Four practices, one engineering team.</h2>
+            <h2 className="h2" style={{ marginBottom: 40 }}>ONE TRUSTED PARTNER · ENGINEERING, END TO END</h2>
           </Reveal>
           <PracticeList />
         </div>

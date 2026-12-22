@@ -651,8 +651,6 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 /* About: icons in location chips and address label */
 .chip-icon { display: inline-flex; align-items: center; gap: 10px; }
 .chip-icon svg { color: #0b7b57; }
-.addr-label { display: inline-flex; align-items: center; gap: 8px; }
-.addr-label svg { color: #0b7b57; }
 
 /* Careers (option B): why-join cards, navy attributes band, roles list */
 .cr-why { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
