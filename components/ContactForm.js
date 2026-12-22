@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { site, areasOfInterest, talentRoles, basePath } from '@/lib/site';
 
 // On a server host (Netlify, NEXT_PUBLIC_FORMS_API=1) the form posts to our own /api/contact route,
-// which emails the enquiry through Microsoft 365 (lib/mailer.js).
+// which emails the inquiry through Microsoft 365 (lib/mailer.js).
 // On the static GitHub Pages build there is no server, so it falls back to a form service:
 //   - Web3Forms (default): set NEXT_PUBLIC_WEB3FORMS_KEY to the access key from web3forms.com
 //   - or Formspree: set NEXT_PUBLIC_FORM_ENDPOINT to the form URL, e.g. https://formspree.io/f/abcdwxyz

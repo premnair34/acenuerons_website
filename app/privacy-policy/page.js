@@ -56,7 +56,7 @@ const sections = [
     body: (
       <>
         <ul>
-          <li>To respond to your enquiry and discuss our services with you.</li>
+          <li>To respond to your inquiry and discuss our services with you.</li>
           <li>To consider your application if you apply for a role.</li>
           <li>To keep the website secure, prevent spam and abuse, and fix problems.</li>
           <li>To understand how the website is used and improve it, if analytics is enabled.</li>
@@ -126,7 +126,7 @@ const sections = [
     title: 'How long we keep it',
     body: (
       <ul>
-        <li><strong>Enquiries:</strong> for as long as needed to respond and follow up, and then for [up to 2 years] unless you ask us to delete it sooner.</li>
+        <li><strong>Inquiries:</strong> for as long as needed to respond and follow up, and then for [up to 2 years] unless you ask us to delete it sooner.</li>
         <li><strong>Job applications:</strong> for [up to 12 months] so we can consider you for future roles, unless you ask us to delete it sooner.</li>
         <li><strong>Server logs:</strong> for the period our hosting provider keeps them for security.</li>
       </ul>

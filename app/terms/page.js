@@ -41,7 +41,7 @@ const sections = [
       <>
         <p>You agree to use this website lawfully and not to:</p>
         <ul>
-          <li>Try to gain unauthorised access to the website, its servers or connected systems.</li>
+          <li>Try to gain unauthorized access to the website, its servers or connected systems.</li>
           <li>Introduce viruses, malware or anything harmful, or disrupt the website&apos;s operation.</li>
           <li>Use automated tools to scrape or copy content in bulk without our written permission.</li>
           <li>Send false, misleading, unlawful or abusive content through our forms.</li>

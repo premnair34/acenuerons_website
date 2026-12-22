@@ -1,4 +1,4 @@
-// POST /api/contact: "Consult an Expert" form. Emails the enquiry to CONTACT_TO via Microsoft 365.
+// POST /api/contact: "Consult an Expert" form. Emails the inquiry to CONTACT_TO via Microsoft 365.
 import { sendMail, mailConfigured, table, rateLimited, json, EMAIL_RE } from '@/lib/mailer';
 
 export const runtime = 'nodejs';
@@ -34,7 +34,7 @@ export async function POST(request) {
       subject: `Consult an Expert: ${f.area || 'General'} - ${f.name}`,
       replyTo: { name: f.name, address: f.email },
       html:
-        `<p style="font-family:Arial,sans-serif;font-size:15px;color:#142738">New enquiry from the Aceneurons website.</p>` +
+        `<p style="font-family:Arial,sans-serif;font-size:15px;color:#142738">New inquiry from the Aceneurons website.</p>` +
         table([
           ['Name', f.name],
           ['Email', f.email],
