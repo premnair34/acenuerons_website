@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import Reveal from '@/components/Reveal';
+import PrincipleIcon from '@/components/PrincipleIcon';
 import JsonLd from '@/components/JsonLd';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 import { principles, site, cta, trustPoints } from '@/lib/site';
@@ -46,6 +47,7 @@ export default function AboutPage() {
           <Reveal variant="flip" stagger className="grid-auto">
             {principles.map((p) => (
               <div key={p.title} className="card tilt">
+                <span className="ind-icon"><PrincipleIcon name={p.icon} size={28} /></span>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
               </div>
@@ -60,15 +62,15 @@ export default function AboutPage() {
             <h2 className="h2 h2-sm">Headquartered in Ahmedabad, India.</h2>
             <p className="lead">Serving clients across {site.regions}.</p>
             <p className="body" style={{ marginTop: 16 }}>
-              <strong>Registered address</strong>
+              <strong className="addr-label"><PrincipleIcon name="pin" size={18} />Registered address</strong>
               <br />
               {site.legalName}, {site.address}
             </p>
           </Reveal>
           <Reveal variant="zoom" stagger className="chips">
-            <span className="chip chip-lg">USA</span>
-            <span className="chip chip-lg">Middle East</span>
-            <span className="chip chip-lg">India</span>
+            <span className="chip chip-lg chip-icon"><PrincipleIcon name="globe" size={18} />USA</span>
+            <span className="chip chip-lg chip-icon"><PrincipleIcon name="globe" size={18} />Middle East</span>
+            <span className="chip chip-lg chip-icon"><PrincipleIcon name="globe" size={18} />India</span>
           </Reveal>
         </div>
       </section>
@@ -81,6 +83,7 @@ export default function AboutPage() {
           <Reveal variant="up" stagger className="grid-auto">
             {trustPoints.map((t) => (
               <div key={t.title} className="card">
+                <span className="ind-icon"><PrincipleIcon name={t.icon} size={28} /></span>
                 <h3>{t.title}</h3>
                 <p>{t.text}</p>
               </div>

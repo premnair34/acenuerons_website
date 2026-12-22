@@ -647,3 +647,9 @@ a.card:hover { border-color: var(--jade); transform: translateY(-2px); }
 .wj-list h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: #142738; }
 .wj-list p { margin: 0; color: #475569; line-height: 1.6; }
 @media (max-width: 900px) { .wj { grid-template-columns: minmax(0, 1fr); gap: 36px; } .wj-side { position: static; } }
+
+/* About: icons in location chips and address label */
+.chip-icon { display: inline-flex; align-items: center; gap: 10px; }
+.chip-icon svg { color: #0b7b57; }
+.addr-label { display: inline-flex; align-items: center; gap: 8px; }
+.addr-label svg { color: #0b7b57; }
