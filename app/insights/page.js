@@ -28,7 +28,6 @@ export default function InsightsPage() {
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
-                <p className="insight-by">ACENEURONS Engineering perspective</p>
               </article>
             ))}
           </Reveal>
